@@ -96,6 +96,10 @@ python v2_metrics.py --run runs/fresh-a --repeat runs/fresh-b --output fresh.htm
 
 ## 材料与约束
 
+[物理参数 JSON](physical-properties.json) · [原始软体熊与 V2 的逐项对比 JSON](results/v2/SoftBearWrapV2-PhysicsComparison.json)
+
+与[原始软体熊方法 B](https://github.com/Chloe-Jinlei/bear-arms-reality-fem-ipc/blob/8368ee336dff57cadf5ccef0d5143854c7465fc4/README.md#L73-L78)相比，V2 沿用熊和棉布的网格、FEM 材料、底部 92 个固定节点、摩擦系数及魔术贴规则。原方法在接触后用柔性约束抓衣和抓掌，末帧仍握住熊掌。V2 靠指垫摩擦抓取并完全撤爪。指垫跟随刚度从 30,000 调至 5,200 N/m，指垫内侧加厚 1.4 mm。对比文件另列求解器容差和衣片初始摆放差异。两次 V2 运行都未达到松手后双掌持续完全穿出的要求。
+
 | 项目 | 本案例设置 |
 |---|---|
 | 初态 | 原始下垂熊臂。衣片水平放置，布中面起始高度为桌面以上 1.48 mm |

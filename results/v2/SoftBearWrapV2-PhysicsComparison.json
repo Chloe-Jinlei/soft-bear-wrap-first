@@ -1,0 +1,152 @@
+{
+  "结论": "原始 Method B 与 V2 的熊和棉布 FEM 材料、网格、底部固定节点、摩擦系数和魔术贴规则一致。抓取、指垫、数值设置、衣片摆放及末帧条件有差异。",
+  "参考": "https://github.com/Chloe-Jinlei/bear-arms-reality-fem-ipc/tree/8368ee336dff57cadf5ccef0d5143854c7465fc4/runs/dressing",
+  "核验版本": "https://github.com/Chloe-Jinlei/soft-bear-wrap-first/tree/a7c27ea8eeb046d48f84ad377d0026b0e323f8d0",
+  "核验范围": "已保存的求解器源码、配置、运行报告和轨迹。未进行实物标定或重新求解。",
+  "参考运行快照与 V2 字节一致的文件 SHA256": {
+    "assets/bear.npz": "ff025e7e5402c0a3666672a1f55734df6dc4ae6453122cace95a68ce635fe912",
+    "assets/cotton.npz": "84e674720e9620e6ff2db012197a3604fa3fb51d509a9ce29e03cbde548cc630",
+    "config.toml": "2a84970f5b3b543bc9f6934fc6df75d857666a0c21aacc3c8825545bc9b3052c",
+    "configs/fem_ipc.toml": "ead15ab210c96e78a3ca32600814d49409c1ed6c3803025a7f655baec972e6aa",
+    "fem_ipc/solver.py": "217035dffd3bab0dc730273b3d64e091c7be233a4bfa8f52b5305acb130d60d7",
+    "fem_ipc/velcro.py": "042fc4c57765abb7c801dbd73cb2656c87b3600db2fa55b6035cae441a9ee32e",
+    "fem_ipc/pads.py": "ea4920dc64e3f38d96c808f298513c05cf919568c6c76112a7550c38e532335a"
+  },
+  "参考轨迹": {
+    "sha256": "99467de01700da874e03f44434e17349447ea667872d4a0f884a621a10954868",
+    "状态数": 7779,
+    "首个记录时间_s": 0.01,
+    "逐帧静止熊节点数": 92,
+    "末帧": "机械臂仍抓着熊掌，原参考未测试松掌后的保持"
+  },
+  "V1 到 V2": "软体熊 V1 的 held、released 与 V2 的 main、repeat 四份报告 config 完全一致。两代 physical-properties.json 逐字节相同。",
+  "共同熊体属性": {
+    "initial_pose": "original_hanging_arms",
+    "model": "StableNeoHookean",
+    "mass_kg": 0.49,
+    "rest_volume_m3": 0.016368474136390528,
+    "mass_density_kg_m3": 29.93559423542283,
+    "youngs_modulus_Pa": 18000.0,
+    "poisson_ratio": 0.25,
+    "nodes": 1832,
+    "tetrahedra": 7623,
+    "fixed_band_height_m": 0.018,
+    "fixed_nodes": 92,
+    "free_nodes": 1740,
+    "bounds_size_xyz_m": [
+      0.33154843781946425,
+      0.2358113702741891,
+      0.48081444572223947
+    ]
+  },
+  "共同衣片属性": {
+    "model": "StrainLimitingBaraffWitkinShell",
+    "bending": "DiscreteShellBending",
+    "nodes": 1160,
+    "triangles": 2112,
+    "area_m2": 0.1632753623188406,
+    "mass_kg": 0.029389565217391306,
+    "areal_density_kg_m2": 0.18,
+    "mass_density_kg_m3": 180.0,
+    "thickness_m": 0.001,
+    "ipc_half_thickness_m": 0.0005,
+    "warp_modulus_Pa": 1000000.0,
+    "weft_modulus_Pa": 1000000.0,
+    "shear_coefficient": 30.0,
+    "poisson_input": 0,
+    "bending_rigidity_Nm": 5e-05,
+    "discrete_shell_bending_input": 2.5e-05,
+    "sleeve_dimensions_m": {
+      "left": [
+        0.057999999999999996,
+        0.07521239380309838
+      ],
+      "right": [
+        0.057999999999999996,
+        0.07521239380309838
+      ]
+    },
+    "shear_moduli_youngs_input": 60.0
+  },
+  "共同接触参数": {
+    "mu_bear_cloth": 0.45,
+    "mu_self": 0.45,
+    "mu_finger": 0.45,
+    "mu_table": 0.5,
+    "contact_distance": 0.001,
+    "resistance": 602468146.5392779
+  },
+  "共同魔术贴参数": {
+    "strip_width_m": 0.04,
+    "activation_distance_m": 0.005,
+    "normal_angle_tolerance_deg": 35.0,
+    "facing_tolerance_m": 0.001,
+    "dwell_time_s": 0.08,
+    "break_error_m": 0.015,
+    "iterations_per_substep": 12,
+    "max_correction_per_pass_m": 0.002,
+    "relaxation": 0.9,
+    "break_dwell_time_s": 0.08,
+    "surface_signs": {
+      "left": 1,
+      "right": 1
+    },
+    "bond_stiffness_N_per_m": 500.0,
+    "source_sites": 68
+  },
+  "说明": "剪切配置 30 传入 youngs_poisson(60,0)，弯曲刚度配置 5e-5 传入 2.5e-5，均和原实现一致。固定节点采用实际运行的 18 mm 带，资产元数据里的 12 mm 和 70 个节点并未用于这两次求解。",
+  "V2 轨迹": {
+    "main": {
+      "sha256": "8fd9247907de9d30b5c9510504d5f3a83a658b77947d8d299eec6036f7573c67",
+      "状态数": 3085,
+      "固定节点索引与参考 92 个完全相同": true,
+      "熊体位置目标、袖口位置目标、衣片固定及夹爪绑定逐帧为零": true,
+      "衣片起始平移_m": [
+        0,
+        -0.205,
+        0.74148
+      ]
+    },
+    "repeat": {
+      "sha256": "178c1ebe6261757b1d2625d901012282b28cbb5864460a310c4e7712d8360bde",
+      "状态数": 3085,
+      "固定节点索引与参考 92 个完全相同": true,
+      "熊体位置目标、袖口位置目标、衣片固定及夹爪绑定逐帧为零": true,
+      "衣片起始平移_m": [
+        0,
+        -0.205,
+        0.74148
+      ]
+    }
+  },
+  "非材料差异": {
+    "原方法 B": {
+      "抓衣和抓掌": "接触检测后使用柔性约束",
+      "指垫跟随刚度_N_per_m": 30000.0,
+      "指垫内侧增厚_mm": 0,
+      "Newton_velocity_tol": 0.005,
+      "eps_velocity_按同版本pyuipc默认值推定": 0.01,
+      "初始衣片平移_m": [
+        0.0,
+        -0.32,
+        0.746
+      ],
+      "material_profile标签": "fem_ipc"
+    },
+    "软体熊 V2": {
+      "抓衣和抓掌": "指垫摩擦接触，末段张开并撤离",
+      "指垫跟随刚度_N_per_m": 5200.0,
+      "指垫内侧增厚_mm": 1.4,
+      "Newton_velocity_tol": 0.003,
+      "eps_velocity": 0.003,
+      "初始衣片平移_m": [
+        0,
+        -0.205,
+        0.74148
+      ],
+      "material_profile标签": "plush_cotton"
+    },
+    "标签说明": "原运行入口手工把 material_profile 改写成 fem_ipc。V2 保留基础配置标签，直接装配相同的 solid、shell 函数。两者均使用 FEM–IPC。"
+  },
+  "与硬熊场景的区别": "StrictPanda 的熊预先张臂，全部 1832 个节点固定。V2 保持原软熊自然下垂的初态，仅固定底部 92 个节点。"
+}
