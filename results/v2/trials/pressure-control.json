@@ -1,0 +1,160 @@
+{
+  "main": {
+    "archive_sha256": "a00df54279ca2dba281666272575d99f21bb396530563fec964a61289557e6c8",
+    "physical_passes": 51,
+    "physical_failures": [
+      "all_paws_crossed_outwards",
+      "robot_visual_shells_clear"
+    ],
+    "strict_passes": 3,
+    "strict_failures": [
+      "both_sleeves_out_final",
+      "both_out_through_free_interval",
+      "final_68_bonds",
+      "final_68_pairs_in_tolerance",
+      "all_68_bonded_through_free_interval",
+      "all_68_pairs_in_tolerance_through_free_interval"
+    ],
+    "time_s_both_fully_out": [
+      [
+        24.400000000000002,
+        27.080000000000002
+      ]
+    ],
+    "from_open_command": {
+      "start_s": 27.2,
+      "end_s": 30.61,
+      "samples": 342,
+      "both_fully_out_samples": 0,
+      "minimum_active": 34,
+      "minimum_aligned": 21,
+      "minimum_active_and_aligned": 21,
+      "same_pairs_always_active_and_aligned": 20,
+      "minimum_paw_depth_mm": {
+        "left": -3.4516453052308242,
+        "right": -5.3287149838722305
+      },
+      "lowest_mean_depth_mm": {
+        "left": 9.663294325919878,
+        "right": 11.436992510084831
+      }
+    },
+    "after_last_contact": {
+      "start_s": 28.07,
+      "end_s": 30.61,
+      "samples": 255,
+      "both_fully_out_samples": 0,
+      "minimum_active": 34,
+      "minimum_aligned": 21,
+      "minimum_active_and_aligned": 21,
+      "same_pairs_always_active_and_aligned": 20,
+      "minimum_paw_depth_mm": {
+        "left": -3.4516453052308242,
+        "right": -5.3287149838722305
+      },
+      "lowest_mean_depth_mm": {
+        "left": 9.663294325919878,
+        "right": 11.436992510084831
+      }
+    },
+    "final": {
+      "start_s": 30.61,
+      "end_s": 30.61,
+      "samples": 1,
+      "both_fully_out_samples": 0,
+      "minimum_active": 34,
+      "minimum_aligned": 21,
+      "minimum_active_and_aligned": 21,
+      "same_pairs_always_active_and_aligned": 21,
+      "minimum_paw_depth_mm": {
+        "left": -3.4516453052308242,
+        "right": -5.160493778186318
+      },
+      "lowest_mean_depth_mm": {
+        "left": 9.80637327206047,
+        "right": 11.968370581321036
+      }
+    },
+    "pass": false
+  },
+  "repeat": {
+    "archive_sha256": "1a3b1cbe22cf68845fe6abe7ef743680723eece1a66fd865c4c920161bc7bf3f",
+    "physical_passes": 47,
+    "physical_failures": [
+      "both_sleeves_out_during_replay",
+      "all_paws_crossed_outwards",
+      "right_grip_after_wrap",
+      "right_complete_passage_after_wrap",
+      "right_loaded_paw_pull",
+      "robot_visual_shells_clear"
+    ],
+    "strict_passes": 3,
+    "strict_failures": [
+      "both_sleeves_out_final",
+      "both_out_through_free_interval",
+      "final_68_bonds",
+      "final_68_pairs_in_tolerance",
+      "all_68_bonded_through_free_interval",
+      "all_68_pairs_in_tolerance_through_free_interval"
+    ],
+    "time_s_both_fully_out": [],
+    "from_open_command": {
+      "start_s": 27.2,
+      "end_s": 30.61,
+      "samples": 342,
+      "both_fully_out_samples": 0,
+      "minimum_active": 34,
+      "minimum_aligned": 23,
+      "minimum_active_and_aligned": 23,
+      "same_pairs_always_active_and_aligned": 21,
+      "minimum_paw_depth_mm": {
+        "left": -3.348727741052918,
+        "right": -33.285806846346645
+      },
+      "lowest_mean_depth_mm": {
+        "left": 8.832199255577224,
+        "right": -15.642425792119278
+      }
+    },
+    "after_last_contact": {
+      "start_s": 28.21,
+      "end_s": 30.61,
+      "samples": 241,
+      "both_fully_out_samples": 0,
+      "minimum_active": 39,
+      "minimum_aligned": 23,
+      "minimum_active_and_aligned": 23,
+      "same_pairs_always_active_and_aligned": 21,
+      "minimum_paw_depth_mm": {
+        "left": -3.348727741052918,
+        "right": -33.285806846346645
+      },
+      "lowest_mean_depth_mm": {
+        "left": 8.832199255577224,
+        "right": -15.642425792119278
+      }
+    },
+    "final": {
+      "start_s": 30.61,
+      "end_s": 30.61,
+      "samples": 1,
+      "both_fully_out_samples": 0,
+      "minimum_active": 39,
+      "minimum_aligned": 23,
+      "minimum_active_and_aligned": 23,
+      "same_pairs_always_active_and_aligned": 23,
+      "minimum_paw_depth_mm": {
+        "left": -2.590534897658422,
+        "right": -33.285806846346645
+      },
+      "lowest_mean_depth_mm": {
+        "left": 9.42756600203946,
+        "right": -15.642425792119278
+      }
+    },
+    "pass": false
+  },
+  "identical_joint_commands": true,
+  "different_release_command_frames": [],
+  "both_passed": false
+}

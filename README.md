@@ -4,6 +4,62 @@
 
 两台 Panda 从桌上夹起平铺衣片，将其绕至玩具熊背后压合魔术贴。松开衣片后，两台机械臂转到身体两侧，经袖孔夹持熊掌，再向外拉出。控制器仅发送关节和手指位置指令。四个指垫通过柔性位姿约束跟随机械臂手指，抓取由 IPC 接触和摩擦承担。
 
+## v2　右腕避让与分侧抓掌实验
+
+**严格验收未通过。** 双臂放开后，两只熊掌未能持续完全穿出，魔术贴也未能保持 68 对全部粘合且对齐。下表的两次运行都包含松手、撤爪和末段自由回弹。
+
+[完整数据、源码和视频](https://github.com/Chloe-Jinlei/soft-bear-wrap-first/releases/download/soft-wrap-v2/SoftBearWrapV2.zip) · [主算视频](https://github.com/Chloe-Jinlei/soft-bear-wrap-first/releases/download/soft-wrap-v2/SoftBearWrapV2-main.mp4) · [独立复算视频](https://github.com/Chloe-Jinlei/soft-bear-wrap-first/releases/download/soft-wrap-v2/SoftBearWrapV2-repeat.mp4) · [SHA-256 清单](https://github.com/Chloe-Jinlei/soft-bear-wrap-first/releases/download/soft-wrap-v2/SoftBearWrapV2-SHA256SUMS.txt)
+
+双臂先夹取桌面平铺的棉布，抬升并包裹躯干，在背部通过实际接触压合。双爪松开衣片后，分别进入袖口抓掌外拉。熊的原始下垂姿态、18 kPa 软体材料、底部 92 个固定节点、棉布和接触配置沿用 v1。控制器只给 Panda 关节发指令。没有对熊掌、袖口施加位置目标，也没有夹爪绑定。魔术贴只使用原有的接触激活机制。
+
+[背部压合参数](seam-plan.json)将左右工具中心分别沿 Y 偏移 +0.35 mm 和 −8.35 mm，沿 Z 偏移 +2.35 mm 和 +6.65 mm。压合时右手绕世界 X 轴额外转动 −2.1°，旋转中心为工具中心。[抓掌路径](v2-paws.json)分别给出进爪、闭合、外拉、回落、张爪和撤离指令。初态到换抓的两次求解独立运行。两次分别在 11.18 秒检查松开衣片的手指命令，均采用第一条曲线。17.50 秒保存完整耦合状态以评估不同的抓掌动作。每次试验从自己的状态继续，所有节点均由求解器推进。
+
+| 指标 | 主算 | 从桌面复算 |
+|---|---|---|
+| 完整状态数 | 3085 | 3085 |
+| 双掌同时完全穿出（秒） | 24.84–27.02 | 23.49–26.96 |
+| 四指垫持续脱离（秒） | 28.45–30.84 | 28.49–30.84 |
+| 脱离后双掌完全穿出（帧） | 0/240 | 0/236 |
+| 末帧左掌外侧采样点及深度 | 21/24，最小 -2.7 mm，平均 10.9 mm | 19/24，最小 -4.3 mm，平均 9.3 mm |
+| 末帧右掌外侧采样点及深度 | 25/31，最小 -4.8 mm，平均 8.7 mm | 26/31，最小 -4.3 mm，平均 9.5 mm |
+| 末帧激活粘合 / 几何对齐 / 同时满足 | 37 / 15 / 15 | 37 / 16 / 16 |
+| 整个脱离段始终粘合且对齐的同一批点 | 15/68 | 16/68 |
+| 指垫与衣片 / 熊体的几何异常数 | 0 / 0 | 0 / 0 |
+| 机器人可视外壳发生相交的帧数 | 0 | 0 |
+| 实际 TCP 最大跟踪误差 | 5.19 mm | 5.19 mm |
+| 物理与过程核验 | 52/53 | 52/53 |
+| 严格验收 | 3/9 | 3/9 |
+| 物理与过程核验未通过项 | `all_paws_crossed_outwards` | `all_paws_crossed_outwards` |
+
+两次均在 27.43 秒开始张爪，双掌在此之前已回缩。撤离后 240 帧与 236 帧均无双掌同时达标的时刻。对已保存的两条轨迹再运行一次完整核验，逐字节比对总表、逐帧 CSV、机器人和袖口报告、配准历史、点对和行表及配准 NPZ，结果一致。
+
+每帧均按原阈值核验。完全穿出同时要求中心线穿过平面和三维袖口面、孔内留边大于 2 mm、掌部最小穿出深度大于 3 mm、平均深度大于 30 mm。外侧点数只表示带符号深度为正的点数。68 个源点到对侧三角面的粘合与 68 对材料点的对齐分别计数。指垫异常数包含采样帧相交、步间扫掠命中和未能判定的区间。机器人外壳逐帧按实际关节位置检测。实际追踪存在误差，`actual.json` 另列出未达到的 IK 参考精度。两个求解日志在第 791 步均出现过牛顿迭代达到 100 次上限的警告，复算另在第 2415 步触及上限。完整输出已保留，应结合这一数值风险理解结果。
+
+[主算明细](results/v2/main/summary.json) · [复算明细](results/v2/repeat/summary.json) · [逐帧控制与松手区间核对](results/v2/cross-check.json) · [对照试验](results/v2/trials/trials.csv) · [材料参数](physical-properties.json)
+
+![主算末帧，双夹爪撤离后的实际穿袖状态](results/v2/main/final.png)
+
+### 独立复算与复核
+
+沿用下方 v1 的 Linux、CUDA 和 Python 安装步骤。解压后在 `SoftBearWrapV2/` 内打开 `compare.html`。两段 1080p 视频按 30 fps 显示，定量核验覆盖 100 Hz 全部保存状态。时间轴可跳到松爪、持续脱离和末帧。
+
+```bash
+sha256sum -c SHA256SUMS
+python verify_results.py runs/main runs/repeat
+python check_v2.py runs/main runs/repeat
+```
+
+前两条检查文件与来源，第三条核对物理结论。要重新求解，在新目录中分别执行以下各行。严格验收未通过时脚本在导出后以非零状态结束，仍可单独执行下一条命令。
+
+```bash
+bash reproduce-v2.sh runs/fresh-a results/v2/main/release-profile.json
+bash reproduce-v2.sh runs/fresh-b results/v2/repeat/release-profile.json
+python check_v2.py runs/fresh-a runs/fresh-b --out fresh-check.json
+python v2_metrics.py --run runs/fresh-a --repeat runs/fresh-b --output fresh.html
+```
+
+省略第二个参数时，脚本从同一耦合检查点试验松开衣片的指令，局部检查仅覆盖该时段的指垫扫掠和手指外壳。全程结果以独立的 `soft_audit.py` 为准。两份已发布的控制数组逐帧一致，GPU 接触求解仍可能产生不同的褶皱、抓取和粘合结果。控制数组和状态时间轴保存在各运行目录的 `replay-frames.npz` 中。
+
 ## 软熊独立实验 · v1
 
 **[复算记录](results/repeat/README.md)**　两条已发布轨迹的核验报告和逐帧 CSV 经重新计算均逐字节一致。从桌面初态独立复算一次时，保持抓握为 51/53 项，松开衣片时检出右指外壳相交和一次指垫区间异常。撤爪复算为 52/53 项。下表仅对应发布视频中的两条轨迹。

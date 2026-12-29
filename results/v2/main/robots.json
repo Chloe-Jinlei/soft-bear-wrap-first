@@ -1,0 +1,49 @@
+{
+  "joints": {
+    "left": {
+      "maximum_joint_range_violation_rad": 0.0,
+      "maximum_finger_range_violation_mm": 0.0,
+      "joint_span_rad": [
+        1.1278184652328491,
+        2.1828107833862305,
+        2.0804367065429688,
+        0.9901092052459717,
+        3.1185038089752197,
+        1.9841864109039307,
+        2.742277145385742
+      ],
+      "max_joint_speed_rad_s": 1.4245629310610743,
+      "jaw_opening_range_mm": [
+        0.7786626815795898,
+        53.000003814697266
+      ]
+    },
+    "right": {
+      "maximum_joint_range_violation_rad": 0.0,
+      "maximum_finger_range_violation_mm": 0.0,
+      "joint_span_rad": [
+        1.2097364664077759,
+        2.202442169189453,
+        2.1547651290893555,
+        0.9635303020477295,
+        3.015043020248413,
+        1.9904454946517944,
+        2.756371021270752
+      ],
+      "max_joint_speed_rad_s": 1.4487266540530226,
+      "jaw_opening_range_mm": [
+        0.6792972683906555,
+        53.00239944458008
+      ]
+    }
+  },
+  "visual_shells": {
+    "method": "validation/check_robot.py, MuJoCo visual group 2 including the fixed adaptation from fem_ipc/fingers.py, against cloth and bear surfaces. Triangle intersections by CGAL at recorded states. Excludes robot self-collision and swept visual meshes.",
+    "meshes_per_arm": 58,
+    "triangles_per_arm": 134888,
+    "intersecting_frames": 0,
+    "events": [],
+    "finger_sha256": "d80ba3658583e8c24c37a2d1154d100e9a56fca2831a20dd83d3c8c8f407ec8f",
+    "xml_sha256": "e502e07fcef6219024be02dfb9cd65d5c194b4767adf381ca51f10172ff8a32d"
+  }
+}

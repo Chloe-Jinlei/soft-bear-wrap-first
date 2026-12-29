@@ -10,6 +10,7 @@ follows a smoothed path. The two smaller views use the same states as the main v
 """
 
 import argparse
+import csv
 import itertools
 import json
 import tempfile
@@ -45,6 +46,7 @@ LABELS = {
     "insert": "夹爪伸入袖口",
     "grip_paws": "合爪夹取熊掌",
     "pull": "夹爪向外拉动",
+    "seat": "向内上方推整衣片",
     "hold": "夹爪保持与调整",
     "open": "张开夹爪",
     "withdraw": "撤爪与观察",
@@ -57,6 +59,7 @@ PAW = {
     "insert",
     "grip_paws",
     "pull",
+    "seat",
     "hold",
     "open",
     "regrasp",
@@ -357,18 +360,55 @@ class Plate:
                 fill="#495f6e",
                 width=u(2),
             )
-        right(343, "激活粘合点", self.note, self.faint)
-        right(
-            264,
-            str(int(data["bonds"][i])) if "bonds" in data else "—",
-            self.mono,
-            self.accent,
-        )
-        right(864, "熊掌位移 (mm)", self.note, self.faint)
-        right(810, "左", self.note, self.faint)
-        right(697, f"{shots.displacement[i, 0]:.1f}", self.digit, self.text)
-        right(640, "右", self.note, self.faint)
-        right(531, f"{shots.displacement[i, 1]:.1f}", self.digit, self.text)
+        if "audit_overlay" in data:
+            left, right_paw, both_clear, registered = data["audit_overlay"][i]
+            for x, label, ok in [(1050, "左掌", left), (864, "右掌", right_paw)]:
+                d.text(
+                    (self.w - u(x), y),
+                    label,
+                    anchor="lm",
+                    font=self.note,
+                    fill=self.faint,
+                )
+                d.text(
+                    (self.w - u(x - 70), y),
+                    "穿出" if ok else "未全出",
+                    anchor="lm",
+                    font=self.small,
+                    fill="#7be3c1" if ok else self.accent,
+                )
+            right(530, "指垫离开" if both_clear else "指垫邻近", self.small, self.faint)
+            for dy, label, val in [
+                (-19, "粘合", int(data["bonds"][i])),
+                (19, "对齐", registered),
+            ]:
+                d.text(
+                    (self.w - u(476), y + round(dy * self.h / 1080)),
+                    label,
+                    anchor="lm",
+                    font=self.small,
+                    fill=self.faint,
+                )
+                d.text(
+                    (self.w - u(250), y + round(dy * self.h / 1080)),
+                    f"{val}/68",
+                    anchor="rm",
+                    font=self.mono,
+                    fill="#7be3c1" if val == 68 else self.accent,
+                )
+        else:
+            right(343, "激活粘合点", self.note, self.faint)
+            right(
+                264,
+                str(int(data["bonds"][i])) if "bonds" in data else "—",
+                self.mono,
+                self.accent,
+            )
+            right(864, "熊掌位移 (mm)", self.note, self.faint)
+            right(810, "左", self.note, self.faint)
+            right(697, f"{shots.displacement[i, 0]:.1f}", self.digit, self.text)
+            right(640, "右", self.note, self.faint)
+            right(531, f"{shots.displacement[i, 1]:.1f}", self.digit, self.text)
         progress = (t - shots.t[0]) / shots.duration
         d.rectangle((0, self.top - u(4), self.w, self.top - 1), fill="#49606b")
         d.rectangle(
@@ -382,6 +422,35 @@ def render(args, out):
     start = time.monotonic()
     data, cfg, digest = load_panda(args.run)
     t = data["time"]
+    overlay = {}
+    if args.audit_overlay:
+        audit = args.run / "audit"
+        summary = json.loads((audit / "summary.json").read_text())
+        if summary["archive_sha256"] != digest or summary["quick"]:
+            raise ValueError("A complete audit of this trajectory is required")
+        paths = [audit / "frames.csv", audit / "alignment-history.csv"]
+        overlay = {p.name: sha(p) for p in paths}
+        rows = []
+        with paths[0].open() as f, paths[1].open() as g:
+            for i, a, b in zip(
+                range(len(t)), csv.DictReader(f), csv.DictReader(g), strict=True
+            ):
+                for row in (a, b):
+                    if (
+                        int(row["frame"]) != i
+                        or abs(float(row["time_s"]) - t[i]) > 1e-7
+                        or int(row["active_bonds"]) != int(data["bonds"][i])
+                    ):
+                        raise ValueError("Audit and film timeline mismatch")
+                rows.append(
+                    (
+                        a["left_fully_out"] == "True",
+                        a["right_fully_out"] == "True",
+                        a["all_pads_clear"] == "True",
+                        int(b["pair_geometry_count"]),
+                    )
+                )
+        data["audit_overlay"] = rows
     indices = [] if args.stills_only else sample_indices(t, args.fps).tolist()
     cuts = np.r_[0, 1 + np.flatnonzero(data["phase"][1:] != data["phase"][:-1]), len(t)]
     if args.frames:
@@ -397,6 +466,7 @@ def render(args, out):
     shots = Shots(data, cfg, studio, plate.col / plate.half)
     meta = {
         "archive_sha256": digest,
+        "audit_overlay_sha256": overlay,
         "sources": {
             f: sha(ROOT / f)
             for f in (
@@ -483,6 +553,11 @@ if __name__ == "__main__":
     cli.add_argument("--output", type=Path, help="New directory, defaults to RUN/film")
     cli.add_argument(
         "--frames", nargs="+", type=int, help="Still state indices, -1 is the last"
+    )
+    cli.add_argument(
+        "--audit-overlay",
+        action="store_true",
+        help="Show audited paw passage, pad clearance and bond/registration counts",
     )
     cli.add_argument("--stills-only", action="store_true")
     cli.add_argument("--width", type=int, default=1920)

@@ -38,6 +38,8 @@ def verify(run):
     for group in [audit["source_sha256"], render["sources"]]:
         for path, checksum in group.items():
             require(digest(Path(__file__).parent / path) == checksum, path)
+    for name, checksum in render.get("audit_overlay_sha256", {}).items():
+        require(digest(run / "audit" / name) == checksum, name)
     for name, video in render["videos"].items():
         require(digest(run / "film" / name) == video["sha256"], name)
     with np.load(trajectory, allow_pickle=False) as d:

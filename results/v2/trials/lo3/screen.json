@@ -1,0 +1,368 @@
+[
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1139,
+      1140
+    ],
+    "left_mm": 5.9,
+    "right_mm": 4.3,
+    "active_bonds": 24,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1139,
+      1140
+    ],
+    "left_mm": 5.5,
+    "right_mm": 4.3,
+    "active_bonds": 24,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1142,
+      1143
+    ],
+    "left_mm": 4.7,
+    "right_mm": 4.3,
+    "active_bonds": 26,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": null,
+    "left_mm": 2.8,
+    "right_mm": 4.3,
+    "active_bonds": 24,
+    "interval_hits": [
+      [
+        1139,
+        0
+      ]
+    ],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1139,
+      1140
+    ],
+    "left_mm": 8.5,
+    "right_mm": 4.3,
+    "active_bonds": 20,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1139,
+      1140
+    ],
+    "left_mm": 6.1,
+    "right_mm": 4.3,
+    "active_bonds": 20,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": null,
+    "left_mm": 4.3,
+    "right_mm": 4.3,
+    "active_bonds": 24,
+    "interval_hits": [
+      [
+        1131,
+        0
+      ],
+      [
+        1146,
+        1
+      ]
+    ],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1139,
+      1140
+    ],
+    "left_mm": 5.9,
+    "right_mm": 4.45,
+    "active_bonds": 24,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1139,
+      1140
+    ],
+    "left_mm": 5.5,
+    "right_mm": 4.45,
+    "active_bonds": 24,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": null,
+    "left_mm": 4.7,
+    "right_mm": 4.45,
+    "active_bonds": 24,
+    "interval_hits": [
+      [
+        1130,
+        0
+      ]
+    ],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": null,
+    "left_mm": 2.8,
+    "right_mm": 4.45,
+    "active_bonds": 24,
+    "interval_hits": [
+      [
+        1139,
+        0
+      ]
+    ],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1139,
+      1140
+    ],
+    "left_mm": 8.5,
+    "right_mm": 4.45,
+    "active_bonds": 20,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1139,
+      1140
+    ],
+    "left_mm": 6.1,
+    "right_mm": 4.45,
+    "active_bonds": 24,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": null,
+    "left_mm": 4.3,
+    "right_mm": 4.45,
+    "active_bonds": 24,
+    "interval_hits": [
+      [
+        1131,
+        0
+      ],
+      [
+        1149,
+        1
+      ]
+    ],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1142,
+      1143
+    ],
+    "left_mm": 5.9,
+    "right_mm": 4.6,
+    "active_bonds": 23,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1142,
+      1143
+    ],
+    "left_mm": 5.5,
+    "right_mm": 4.6,
+    "active_bonds": 24,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": null,
+    "left_mm": 4.7,
+    "right_mm": 4.6,
+    "active_bonds": 24,
+    "interval_hits": [
+      [
+        1130,
+        0
+      ]
+    ],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": null,
+    "left_mm": 2.8,
+    "right_mm": 4.6,
+    "active_bonds": 24,
+    "interval_hits": [
+      [
+        1139,
+        0
+      ]
+    ],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1142
+    ],
+    "left_mm": 8.5,
+    "right_mm": 4.6,
+    "active_bonds": 24,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": null,
+    "left_mm": 6.1,
+    "right_mm": 4.6,
+    "active_bonds": 24,
+    "interval_hits": [
+      [
+        1146,
+        1
+      ]
+    ],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": null,
+    "left_mm": 4.3,
+    "right_mm": 4.6,
+    "active_bonds": 24,
+    "interval_hits": [
+      [
+        1131,
+        0
+      ]
+    ],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1139,
+      1140
+    ],
+    "left_mm": 5.9,
+    "right_mm": 4.15,
+    "active_bonds": 23,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1139,
+      1140
+    ],
+    "left_mm": 5.5,
+    "right_mm": 4.15,
+    "active_bonds": 21,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1142,
+      1143
+    ],
+    "left_mm": 4.7,
+    "right_mm": 4.15,
+    "active_bonds": 24,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": null,
+    "left_mm": 2.8,
+    "right_mm": 4.15,
+    "active_bonds": 24,
+    "interval_hits": [
+      [
+        1139,
+        0
+      ],
+      [
+        1145,
+        1
+      ]
+    ],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": null,
+    "left_mm": 8.5,
+    "right_mm": 4.15,
+    "active_bonds": 21,
+    "interval_hits": [
+      [
+        1146,
+        1
+      ]
+    ],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [
+      1139,
+      1140
+    ],
+    "left_mm": 6.1,
+    "right_mm": 4.15,
+    "active_bonds": 24,
+    "interval_hits": [],
+    "accepted": false
+  },
+  {
+    "interpolation": "one-sided",
+    "shell_events": [],
+    "left_mm": 4.3,
+    "right_mm": 4.15,
+    "active_bonds": 24,
+    "interval_hits": [],
+    "accepted": true
+  }
+]

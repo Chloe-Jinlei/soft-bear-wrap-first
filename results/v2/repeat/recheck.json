@@ -1,0 +1,20 @@
+{
+  "segment_start_from_coupled_checkpoint": 1750,
+  "start_frame": 0,
+  "end_frame": 3084,
+  "newton_iteration_limit_warnings": [
+    791,
+    2415
+  ],
+  "newton_iteration_limit": 100,
+  "files_recomputed_byte_identical": {
+    "summary.json": "7c08ccf702c47ab829f16becdd74ca65f67e12e807206b85ff3552b45fc49192",
+    "frames.csv": "cba9ae3e2c03013d8bdbf1deee0747c14da65d75370eba0d8ab6db8c452bb918",
+    "robots.json": "f1504cbb5630d5cff20fe645dedd9001855e40a0087414b4da7ec1c163a0f43b",
+    "sleeves.json": "25c307c6e436c367ffb135d171a97fe73e056b5d29246e9225031d41866bf613",
+    "alignment-history.csv": "da64088afce55d93ae4956f5c0e150ef7846e01e923b483274193dcd64a618cc",
+    "alignment-points.csv": "4969cfeb9cef1d24b63ebe16d881d9175dc6887e2cdfd62ecb8832a516f0899b",
+    "alignment-rows.csv": "138dc7d9db4155b28af7528b2d9b2da9f1c6336efcb9fa285823ec5c63e5e21e",
+    "alignment-100hz.npz": "d2e5c931310da0c79ac2fce4a9ab958e1f0230f8dfdd0b0cc17629dced80f7d2"
+  }
+}

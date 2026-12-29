@@ -29,6 +29,12 @@ def start(args):
     ik.lo += opt("MARGIN", 0.012)
     ik.hi -= opt("MARGIN", 0.012)
     q, rep = ik.solve_path(T, opening=gap[:, None, None], clearance=0.0002, avoid=True)
+    if args.seam_plan:
+        from seam_path import refine
+
+        settings = json.loads(args.seam_plan.read_text())
+        T, q, rep = refine(ik, T, q, t, gap, settings)
+        (run / "seam-plan.json").write_text(json.dumps(settings, indent=2))
     from flat_press import extend, openings
 
     gcmd = opening(t)
@@ -371,6 +377,9 @@ if __name__ == "__main__":
         "--checkpoint",
         action="store_true",
         help="Verify checkpoint recovery before the approach to the paws",
+    )
+    p.add_argument(
+        "--seam-plan", type=Path, help="Offsets on the gripper TCP approach to the back"
     )
     p.add_argument("--snapshots", action="store_true")
     p.add_argument(

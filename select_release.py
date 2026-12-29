@@ -82,7 +82,7 @@ def set_opening(commands, profile):
     from scipy.interpolate import PchipInterpolator
 
     kind = profile["interpolation"]
-    if kind not in ("clamped", "one-sided"):
+    if kind not in ("clamped", "one-sided", "delayed", "early", "slow", "quick"):
         raise ValueError("Unsupported release profile")
     for j, key in enumerate(("left_mm", "right_mm")):
         a = commands[1118, j, 0]
@@ -91,6 +91,17 @@ def set_opening(commands, profile):
             raise ValueError("Out of range")
         ticks = [1118, 1138, 1192, 1250]
         positions = [a, og, og, 0.0012]
+        if j == 0 and kind in ("delayed", "early", "slow", "quick"):
+            delay, end = {
+                "delayed": (4, 1140),
+                "early": (0, 1132),
+                "slow": (0, 1146),
+                "quick": (7, 1134),
+            }[kind]
+            ticks[0], ticks[1] = 1118 + delay, end
+            if delay:
+                ticks.insert(0, 1118)
+                positions.insert(0, a)
         if kind == "clamped":
             ticks = [172, *ticks, 1900]
             positions = [a, *positions, 0.0012]
@@ -116,6 +127,61 @@ def screen(w, rec, commands, run, c, advance):
         for r in (4.3, 4.45, 4.6, 4.15, 4.5, 4.7, 3.95, 3.7, 4.8)
         for l in (5.9, 5.5, 4.7, 2.8, 8.5, 6.1, 4.3)
     ]
+    # Use staggered finger openings before scanning the full grid. The
+    # two fingertips can release folds at different heights on either side.
+    front = [
+        (4.3, 4.15),
+        (5.5, 4.45),
+        (4.1, 3.85),
+        (3.8, 4.05),
+        (4.0, 4.1),
+        (4.4, 3.9),
+        (4.35, 4.5),
+        (3.8, 3.8),
+        (3.9, 4.4),
+        (5.8, 4.1),
+        (4.1, 4.25),
+        (4.35, 4.1),
+        (6.0, 5.7),
+        (6.4, 6.1),
+        (3.3, 5.65),
+        (3.6, 4.95),
+        (3.6, 5.75),
+        (4.1, 5.5),
+    ]
+    prefix = [
+        (5.9, 4.3, "one-sided"),
+        (5.5, 4.45, "one-sided"),
+        (5.5, 4.6, "one-sided"),
+        (4.3, 4.15, "one-sided"),
+        (5.5, 5.6, "clamped"),
+        (5.5, 5.1, "one-sided"),
+        (5.5, 5.5, "one-sided"),
+        (5.9, 6.5, "one-sided"),
+        (5.5, 3.8, "one-sided"),
+        (5.5, 4.75, "one-sided"),
+        (6.1, 4.1, "one-sided"),
+        (5.5, 5.6, "early"),
+        (5.5, 6.2, "one-sided"),
+        (6.4, 5.2, "one-sided"),
+    ]
+    sweep = [
+        (l, r, mode)
+        for l, r in [
+            (5.5, 4.6),
+            (7, 4.3),
+            (4.5, 4.15),
+            (9, 4.5),
+            (3.8, 4.7),
+            (5.9, 4.1),
+        ]
+        for mode in ("early", "delayed", "quick", "slow")
+    ]
+    choices = list(
+        dict.fromkeys(
+            prefix + sweep + [(l, r, "one-sided") for l, r in front] + choices
+        )
+    )
     choices.extend(
         (l, r, "clamped")
         for l, r in [
