@@ -1,0 +1,1035 @@
+{
+  "source_sha256": {
+    "replay-frames.npz": "2552fc083435cac10a54bb68f1e8eae6d367e7015d67762aac4c0a2b4e23fd0d",
+    "ik.json": "2d35f05ca5e23ed002d3749168c4b2d760fc0cea450525de729fa75e14442222",
+    "report.json": "5abc7ca0312546294e54f58942c7c03e8332cdde99073c12732a905cc7654a5a",
+    "panda.xml": "e502e07fcef6219024be02dfb9cd65d5c194b4767adf381ca51f10172ff8a32d"
+  },
+  "mujoco_version": "3.15.0",
+  "frames": 2649,
+  "time_s": [
+    0.0,
+    26.48
+  ],
+  "dt_s": [
+    0.00999999999999801,
+    0.010000000000001563
+  ],
+  "scope": [
+    "Measured left_qpos and right_qpos, including four measured finger positions.",
+    "MuJoCo collision geoms at saved frames. Same-weld and adjacent links are excluded.",
+    "Arm pair groups match the IK audit. Opposing fingers are tested separately for contact.",
+    "No cloth, bear, support boxes, continuous sweeps or hardware safety certification.",
+    "Speeds are absolute between-frame slopes. The MJCF has no joint speed limits.",
+    "IK tolerances are planning references, not calibrated tracking acceptance limits.",
+    "FK TCP uses the hand offset in robot_geometry. Pads use actual ABD midpoint.",
+    "Position reference is goal_tcp. Orientation reference is FK of stored ik_q.",
+    "Frame numbers are zero-based and intervals are inclusive."
+  ],
+  "tcp_local_m": [
+    0.0,
+    0.0,
+    0.1029
+  ],
+  "distance_query_cap_m": 2.0,
+  "ik_reference_limits": {
+    "allowed_step_rad": 0.08,
+    "required_gap_m": 0.0002,
+    "position_tol_m": 0.0005,
+    "rotation_tol_rad": 0.003
+  },
+  "geometry_and_range_ok": true,
+  "meets_all_reported_references": false,
+  "violations": {
+    "contact_or_overlap": {
+      "frames": 0,
+      "intervals": []
+    },
+    "joint_range": {
+      "frames": 0,
+      "intervals": []
+    },
+    "joint_step": {
+      "frames": 0,
+      "intervals": []
+    },
+    "ik_collision_margin": {
+      "frames": 0,
+      "intervals": []
+    },
+    "fk_tcp_vs_ik_position_tolerance": {
+      "frames": 1333,
+      "intervals": [
+        [
+          1,
+          75
+        ],
+        [
+          97,
+          195
+        ],
+        [
+          205,
+          383
+        ],
+        [
+          818,
+          870
+        ],
+        [
+          920,
+          948
+        ],
+        [
+          952,
+          1065
+        ],
+        [
+          1149,
+          1383
+        ],
+        [
+          1472,
+          1519
+        ],
+        [
+          1527,
+          1675
+        ],
+        [
+          1768,
+          1997
+        ],
+        [
+          2000,
+          2001
+        ],
+        [
+          2006,
+          2057
+        ],
+        [
+          2105,
+          2165
+        ],
+        [
+          2254,
+          2274
+        ]
+      ]
+    },
+    "pad_midpoint_vs_ik_position_tolerance": {
+      "frames": 1535,
+      "intervals": [
+        [
+          1,
+          75
+        ],
+        [
+          90,
+          382
+        ],
+        [
+          773,
+          788
+        ],
+        [
+          790,
+          845
+        ],
+        [
+          956,
+          1065
+        ],
+        [
+          1149,
+          1383
+        ],
+        [
+          1472,
+          1519
+        ],
+        [
+          1527,
+          1675
+        ],
+        [
+          1768,
+          1997
+        ],
+        [
+          2000,
+          2001
+        ],
+        [
+          2006,
+          2057
+        ],
+        [
+          2105,
+          2235
+        ],
+        [
+          2252,
+          2402
+        ]
+      ]
+    },
+    "hand_orientation_vs_ik_rotation_tolerance": {
+      "frames": 1136,
+      "intervals": [
+        [
+          5,
+          19
+        ],
+        [
+          276,
+          333
+        ],
+        [
+          415,
+          653
+        ],
+        [
+          770,
+          1038
+        ],
+        [
+          1124,
+          1143
+        ],
+        [
+          1157,
+          1209
+        ],
+        [
+          1231,
+          1332
+        ],
+        [
+          1489,
+          1671
+        ],
+        [
+          1794,
+          1979
+        ],
+        [
+          2012,
+          2032
+        ]
+      ]
+    }
+  },
+  "min_gap_in_ik_groups_m": 0.0008133286183752418,
+  "min_opposing_fingers_m": 0.0006397669203578001,
+  "min_arm_joint_margin_rad": 0.07560778312683114,
+  "min_finger_margin_m": 0.00031902253977023065,
+  "max_joint_step_rad": 0.014386773109436035,
+  "max_joint_speed_rad_s": 1.4386773109438897,
+  "max_finger_speed_m_s": 0.04891650751233097,
+  "max_fk_tcp_error_m": 0.005192123143404359,
+  "max_pad_midpoint_error_m": 0.005192140713838437,
+  "max_pad_error_reconstruction_difference_m": 0.0,
+  "max_rotation_error_to_ik_rad": 0.008888337618433965,
+  "closest": {
+    "left_self": {
+      "min_m": 0.02164181474385267,
+      "at": {
+        "frame": 1018,
+        "time_s": 10.18,
+        "phase": "wrap"
+      },
+      "frames_at_or_below_zero": 0,
+      "frames_below_ik_gap": 0,
+      "geom_ids": [
+        39,
+        66
+      ],
+      "bodies": [
+        "left_link5",
+        "left_link7"
+      ]
+    },
+    "right_self": {
+      "min_m": 0.021654334370067373,
+      "at": {
+        "frame": 1576,
+        "time_s": 15.76,
+        "phase": "retreat"
+      },
+      "frames_at_or_below_zero": 0,
+      "frames_below_ik_gap": 0,
+      "geom_ids": [
+        120,
+        147
+      ],
+      "bodies": [
+        "right_link5",
+        "right_link7"
+      ]
+    },
+    "left_table": {
+      "min_m": 0.0008188296107553005,
+      "at": {
+        "frame": 95,
+        "time_s": 0.9500000000000001,
+        "phase": "approach"
+      },
+      "frames_at_or_below_zero": 0,
+      "frames_below_ik_gap": 0,
+      "geom_ids": [
+        83,
+        0
+      ],
+      "bodies": [
+        "left_right_finger",
+        "table"
+      ]
+    },
+    "right_table": {
+      "min_m": 0.0008133286183752418,
+      "at": {
+        "frame": 95,
+        "time_s": 0.9500000000000001,
+        "phase": "approach"
+      },
+      "frames_at_or_below_zero": 0,
+      "frames_below_ik_gap": 0,
+      "geom_ids": [
+        164,
+        0
+      ],
+      "bodies": [
+        "right_right_finger",
+        "table"
+      ]
+    },
+    "arms": {
+      "min_m": 0.005460330843251608,
+      "at": {
+        "frame": 1447,
+        "time_s": 14.47,
+        "phase": "reseal"
+      },
+      "frames_at_or_below_zero": 0,
+      "frames_below_ik_gap": 0,
+      "geom_ids": [
+        84,
+        165
+      ],
+      "bodies": [
+        "left_right_finger",
+        "right_right_finger"
+      ]
+    }
+  },
+  "sides": {
+    "left": {
+      "joints": [
+        {
+          "joint": "joint1",
+          "unit": "rad",
+          "mjcf_limits": [
+            -2.8973,
+            2.8973
+          ],
+          "observed": [
+            -0.812503457069397,
+            0.30106353759765625
+          ],
+          "min_margin": 2.084796542930603,
+          "out_of_range_frames": 0,
+          "max_step": 0.007983595132827759,
+          "peak_speed_per_s": 0.7983595132827929,
+          "peak_speed_interval_end": {
+            "frame": 1575,
+            "time_s": 15.75,
+            "phase": "retreat"
+          }
+        },
+        {
+          "joint": "joint2",
+          "unit": "rad",
+          "mjcf_limits": [
+            -1.7628,
+            1.7628
+          ],
+          "observed": [
+            -1.4392162561416626,
+            0.743594765663147
+          ],
+          "min_margin": 0.3235837438583373,
+          "out_of_range_frames": 0,
+          "max_step": 0.01003924012184143,
+          "peak_speed_per_s": 1.0039240121841644,
+          "peak_speed_interval_end": {
+            "frame": 309,
+            "time_s": 3.09,
+            "phase": "lift"
+          }
+        },
+        {
+          "joint": "joint3",
+          "unit": "rad",
+          "mjcf_limits": [
+            -2.8973,
+            2.8973
+          ],
+          "observed": [
+            -0.0010207834420725703,
+            2.0525553226470947
+          ],
+          "min_margin": 0.8447446773529053,
+          "out_of_range_frames": 0,
+          "max_step": 0.011667609214782715,
+          "peak_speed_per_s": 1.1667609214782964,
+          "peak_speed_interval_end": {
+            "frame": 1581,
+            "time_s": 15.81,
+            "phase": "retreat"
+          }
+        },
+        {
+          "joint": "joint4",
+          "unit": "rad",
+          "mjcf_limits": [
+            -3.0718,
+            -0.0698
+          ],
+          "observed": [
+            -2.9701309204101562,
+            -2.0313737392425537
+          ],
+          "min_margin": 0.10166907958984384,
+          "out_of_range_frames": 0,
+          "max_step": 0.005569934844970703,
+          "peak_speed_per_s": 0.5569934844970574,
+          "peak_speed_interval_end": {
+            "frame": 266,
+            "time_s": 2.66,
+            "phase": "lift"
+          }
+        },
+        {
+          "joint": "joint5",
+          "unit": "rad",
+          "mjcf_limits": [
+            -2.8973,
+            2.8973
+          ],
+          "observed": [
+            -0.3030643165111542,
+            2.7716641426086426
+          ],
+          "min_margin": 0.1256358573913574,
+          "out_of_range_frames": 0,
+          "max_step": 0.014279365539550781,
+          "peak_speed_per_s": 1.4279365539553621,
+          "peak_speed_interval_end": {
+            "frame": 1875,
+            "time_s": 18.75,
+            "phase": "approach_paws"
+          }
+        },
+        {
+          "joint": "joint6",
+          "unit": "rad",
+          "mjcf_limits": [
+            -0.0175,
+            3.7525
+          ],
+          "observed": [
+            1.134386420249939,
+            3.121288776397705
+          ],
+          "min_margin": 0.6312112236022949,
+          "out_of_range_frames": 0,
+          "max_step": 0.010454893112182617,
+          "peak_speed_per_s": 1.0454893112180983,
+          "peak_speed_interval_end": {
+            "frame": 1603,
+            "time_s": 16.03,
+            "phase": "retreat"
+          }
+        },
+        {
+          "joint": "joint7",
+          "unit": "rad",
+          "mjcf_limits": [
+            -2.8973,
+            2.8973
+          ],
+          "observed": [
+            -1.8610910177230835,
+            0.8811869621276855
+          ],
+          "min_margin": 1.0362089822769165,
+          "out_of_range_frames": 0,
+          "max_step": 0.007270216941833496,
+          "peak_speed_per_s": 0.7270216941833652,
+          "peak_speed_interval_end": {
+            "frame": 978,
+            "time_s": 9.78,
+            "phase": "wrap"
+          }
+        },
+        {
+          "joint": "finger_joint1",
+          "unit": "m",
+          "mjcf_limits": [
+            0.0,
+            0.04
+          ],
+          "observed": [
+            0.00040874426485970616,
+            0.026000306010246277
+          ],
+          "min_margin": 0.00040874426485970616,
+          "out_of_range_frames": 0,
+          "max_step": 0.0004891138523817062,
+          "peak_speed_per_s": 0.04891138523817058,
+          "peak_speed_interval_end": {
+            "frame": 143,
+            "time_s": 1.43,
+            "phase": "grasp"
+          }
+        },
+        {
+          "joint": "finger_joint2",
+          "unit": "m",
+          "mjcf_limits": [
+            0.0,
+            0.04
+          ],
+          "observed": [
+            0.0004075529577676207,
+            0.02599579282104969
+          ],
+          "min_margin": 0.0004075529577676207,
+          "out_of_range_frames": 0,
+          "max_step": 0.0004887692630290985,
+          "peak_speed_per_s": 0.04887692630290981,
+          "peak_speed_interval_end": {
+            "frame": 143,
+            "time_s": 1.43,
+            "phase": "grasp"
+          }
+        }
+      ],
+      "fk_tcp_error_m": {
+        "peak": 0.005174407207751303,
+        "peak_at": {
+          "frame": 4,
+          "time_s": 0.04,
+          "phase": "approach"
+        },
+        "rms": 0.0010711388151919989,
+        "p95": 0.0024465518455644496,
+        "final": 0.0002024575312967218,
+        "reference_limit": 0.0005,
+        "frames_above": 1213
+      },
+      "pad_midpoint_error_m": {
+        "peak": 0.0051745527812559295,
+        "peak_at": {
+          "frame": 4,
+          "time_s": 0.04,
+          "phase": "approach"
+        },
+        "rms": 0.0011145386446748935,
+        "p95": 0.002446511799756189,
+        "final": 0.0003733922235973688,
+        "reference_limit": 0.0005,
+        "frames_above": 1470
+      },
+      "pad_midpoint_to_fk_tcp_m": {
+        "peak": 0.0008741657700177921,
+        "peak_at": {
+          "frame": 95,
+          "time_s": 0.9500000000000001,
+          "phase": "approach"
+        },
+        "rms": 0.00017821701639510312,
+        "p95": 0.0003281064961132257,
+        "final": 0.00018221428873908192
+      },
+      "rotation_error_to_ik_rad": {
+        "peak": 0.008815271859899646,
+        "peak_at": {
+          "frame": 1599,
+          "time_s": 15.99,
+          "phase": "retreat"
+        },
+        "rms": 0.003363619466199058,
+        "p95": 0.006247679618724283,
+        "final": 0.000545755906433407,
+        "reference_limit": 0.003,
+        "frames_above": 1130
+      },
+      "tcp_peak_speed_m_s": 0.38056503270775466,
+      "max_arm_joint_error_to_ik_rad": 0.010278806447495015,
+      "opposing_fingers": {
+        "min_m": 0.0008162972226271007,
+        "at": {
+          "frame": 1118,
+          "time_s": 11.18,
+          "phase": "press"
+        },
+        "frames_at_or_below_zero": 0,
+        "frames_below_ik_gap": 0
+      },
+      "phase_tracking": {
+        "approach": {
+          "frames": 97,
+          "max_fk_tcp_error_m": 0.005174407207751303,
+          "max_pad_midpoint_error_m": 0.0051745527812559295,
+          "max_rotation_error_to_ik_rad": 0.0032762293958954656
+        },
+        "grasp": {
+          "frames": 88,
+          "max_fk_tcp_error_m": 0.0013588722111445373,
+          "max_pad_midpoint_error_m": 0.0020535562890068803,
+          "max_rotation_error_to_ik_rad": 0.0024177114378788655
+        },
+        "lift": {
+          "frames": 151,
+          "max_fk_tcp_error_m": 0.001611347971876499,
+          "max_pad_midpoint_error_m": 0.001993445258242086,
+          "max_rotation_error_to_ik_rad": 0.005566695478690232
+        },
+        "align": {
+          "frames": 110,
+          "max_fk_tcp_error_m": 0.0009011805402400996,
+          "max_pad_midpoint_error_m": 0.0009070990949084411,
+          "max_rotation_error_to_ik_rad": 0.0037402467205545223
+        },
+        "wrap": {
+          "frames": 580,
+          "max_fk_tcp_error_m": 0.0010229386136648725,
+          "max_pad_midpoint_error_m": 0.0009976443068630124,
+          "max_rotation_error_to_ik_rad": 0.006273180563562072
+        },
+        "press": {
+          "frames": 93,
+          "max_fk_tcp_error_m": 0.0009569540337395531,
+          "max_pad_midpoint_error_m": 0.0009306781656866854,
+          "max_rotation_error_to_ik_rad": 0.003593309302612759
+        },
+        "release": {
+          "frames": 97,
+          "max_fk_tcp_error_m": 0.002130239676530425,
+          "max_pad_midpoint_error_m": 0.0021300538118540022,
+          "max_rotation_error_to_ik_rad": 0.005210710178659506
+        },
+        "reposition": {
+          "frames": 134,
+          "max_fk_tcp_error_m": 0.002514750976687986,
+          "max_pad_midpoint_error_m": 0.0025147165005734748,
+          "max_rotation_error_to_ik_rad": 0.006758177906208088
+        },
+        "reseal": {
+          "frames": 99,
+          "max_fk_tcp_error_m": 0.000746531390548625,
+          "max_pad_midpoint_error_m": 0.0007466187295213343,
+          "max_rotation_error_to_ik_rad": 0.0012753335791570648
+        },
+        "retreat": {
+          "frames": 212,
+          "max_fk_tcp_error_m": 0.002535613699912321,
+          "max_pad_midpoint_error_m": 0.002535487869998566,
+          "max_rotation_error_to_ik_rad": 0.008815271859899646
+        },
+        "settle": {
+          "frames": 90,
+          "max_fk_tcp_error_m": 0.0018337458538515905,
+          "max_pad_midpoint_error_m": 0.0018337596640622307,
+          "max_rotation_error_to_ik_rad": 0.005217105350147386
+        },
+        "approach_paws": {
+          "frames": 250,
+          "max_fk_tcp_error_m": 0.0027489127971798482,
+          "max_pad_midpoint_error_m": 0.002748859617546515,
+          "max_rotation_error_to_ik_rad": 0.006059493682335516
+        },
+        "insert": {
+          "frames": 160,
+          "max_fk_tcp_error_m": 0.0010594560522923238,
+          "max_pad_midpoint_error_m": 0.00106770885996218,
+          "max_rotation_error_to_ik_rad": 0.003343815249595489
+        },
+        "grip_paws": {
+          "frames": 66,
+          "max_fk_tcp_error_m": 0.0005879329395635735,
+          "max_pad_midpoint_error_m": 0.0008586049604059738,
+          "max_rotation_error_to_ik_rad": 0.001284121536567845
+        },
+        "pull": {
+          "frames": 207,
+          "max_fk_tcp_error_m": 0.00048143654405041124,
+          "max_pad_midpoint_error_m": 0.0006410977724601384,
+          "max_rotation_error_to_ik_rad": 0.0012907872529751188
+        },
+        "hold": {
+          "frames": 215,
+          "max_fk_tcp_error_m": 0.00020246537311333727,
+          "max_pad_midpoint_error_m": 0.0003733922235973688,
+          "max_rotation_error_to_ik_rad": 0.0005457601921395885
+        }
+      }
+    },
+    "right": {
+      "joints": [
+        {
+          "joint": "joint1",
+          "unit": "rad",
+          "mjcf_limits": [
+            -2.8973,
+            2.8973
+          ],
+          "observed": [
+            -0.385616660118103,
+            0.8024055361747742
+          ],
+          "min_margin": 2.094894463825226,
+          "out_of_range_frames": 0,
+          "max_step": 0.007385611534118652,
+          "peak_speed_per_s": 0.738561153411881,
+          "peak_speed_interval_end": {
+            "frame": 1572,
+            "time_s": 15.72,
+            "phase": "retreat"
+          }
+        },
+        {
+          "joint": "joint2",
+          "unit": "rad",
+          "mjcf_limits": [
+            -1.7628,
+            1.7628
+          ],
+          "observed": [
+            -1.4674004316329956,
+            0.7350410223007202
+          ],
+          "min_margin": 0.2953995683670043,
+          "out_of_range_frames": 0,
+          "max_step": 0.010065153241157532,
+          "peak_speed_per_s": 1.0065153241157747,
+          "peak_speed_interval_end": {
+            "frame": 309,
+            "time_s": 3.09,
+            "phase": "lift"
+          }
+        },
+        {
+          "joint": "joint3",
+          "unit": "rad",
+          "mjcf_limits": [
+            -2.8973,
+            2.8973
+          ],
+          "observed": [
+            -2.057650089263916,
+            0.05527002364397049
+          ],
+          "min_margin": 0.839649910736084,
+          "out_of_range_frames": 0,
+          "max_step": 0.011281728744506836,
+          "peak_speed_per_s": 1.1281728744507076,
+          "peak_speed_interval_end": {
+            "frame": 1580,
+            "time_s": 15.8,
+            "phase": "retreat"
+          }
+        },
+        {
+          "joint": "joint4",
+          "unit": "rad",
+          "mjcf_limits": [
+            -3.0718,
+            -0.0698
+          ],
+          "observed": [
+            -2.996192216873169,
+            -2.036813735961914
+          ],
+          "min_margin": 0.07560778312683114,
+          "out_of_range_frames": 0,
+          "max_step": 0.0054988861083984375,
+          "peak_speed_per_s": 0.5498886108398311,
+          "peak_speed_interval_end": {
+            "frame": 266,
+            "time_s": 2.66,
+            "phase": "lift"
+          }
+        },
+        {
+          "joint": "joint5",
+          "unit": "rad",
+          "mjcf_limits": [
+            -2.8973,
+            2.8973
+          ],
+          "observed": [
+            -2.792665481567383,
+            0.21322821080684662
+          ],
+          "min_margin": 0.10463451843261717,
+          "out_of_range_frames": 0,
+          "max_step": 0.014386773109436035,
+          "peak_speed_per_s": 1.4386773109438897,
+          "peak_speed_interval_end": {
+            "frame": 1875,
+            "time_s": 18.75,
+            "phase": "approach_paws"
+          }
+        },
+        {
+          "joint": "joint6",
+          "unit": "rad",
+          "mjcf_limits": [
+            -0.0175,
+            3.7525
+          ],
+          "observed": [
+            1.1203066110610962,
+            3.1035866737365723
+          ],
+          "min_margin": 0.6489133262634277,
+          "out_of_range_frames": 0,
+          "max_step": 0.010319948196411133,
+          "peak_speed_per_s": 1.0319948196411353,
+          "peak_speed_interval_end": {
+            "frame": 1600,
+            "time_s": 16.0,
+            "phase": "retreat"
+          }
+        },
+        {
+          "joint": "joint7",
+          "unit": "rad",
+          "mjcf_limits": [
+            -2.8973,
+            2.8973
+          ],
+          "observed": [
+            -2.3835127353668213,
+            0.34800684452056885
+          ],
+          "min_margin": 0.5137872646331787,
+          "out_of_range_frames": 0,
+          "max_step": 0.0071604251861572266,
+          "peak_speed_per_s": 0.7160425186156107,
+          "peak_speed_interval_end": {
+            "frame": 962,
+            "time_s": 9.620000000000001,
+            "phase": "wrap"
+          }
+        },
+        {
+          "joint": "finger_joint1",
+          "unit": "m",
+          "mjcf_limits": [
+            0.0,
+            0.04
+          ],
+          "observed": [
+            0.00031902253977023065,
+            0.023509416729211807
+          ],
+          "min_margin": 0.00031902253977023065,
+          "out_of_range_frames": 0,
+          "max_step": 0.0004891650751233101,
+          "peak_speed_per_s": 0.04891650751233097,
+          "peak_speed_interval_end": {
+            "frame": 143,
+            "time_s": 1.43,
+            "phase": "grasp"
+          }
+        },
+        {
+          "joint": "finger_joint2",
+          "unit": "m",
+          "mjcf_limits": [
+            0.0,
+            0.04
+          ],
+          "observed": [
+            0.00032074438058771193,
+            0.02350465953350067
+          ],
+          "min_margin": 0.00032074438058771193,
+          "out_of_range_frames": 0,
+          "max_step": 0.0004888027906417847,
+          "peak_speed_per_s": 0.048880279064178425,
+          "peak_speed_interval_end": {
+            "frame": 143,
+            "time_s": 1.43,
+            "phase": "grasp"
+          }
+        }
+      ],
+      "fk_tcp_error_m": {
+        "peak": 0.005192123143404359,
+        "peak_at": {
+          "frame": 4,
+          "time_s": 0.04,
+          "phase": "approach"
+        },
+        "rms": 0.0010727364377875507,
+        "p95": 0.0024634617022352193,
+        "final": 0.0001377638500351063,
+        "reference_limit": 0.0005,
+        "frames_above": 1276
+      },
+      "pad_midpoint_error_m": {
+        "peak": 0.005192140713838437,
+        "peak_at": {
+          "frame": 4,
+          "time_s": 0.04,
+          "phase": "approach"
+        },
+        "rms": 0.0011131554454231537,
+        "p95": 0.0024635220672850505,
+        "final": 0.000293998719098706,
+        "reference_limit": 0.0005,
+        "frames_above": 1377
+      },
+      "pad_midpoint_to_fk_tcp_m": {
+        "peak": 0.0008826185512624647,
+        "peak_at": {
+          "frame": 95,
+          "time_s": 0.9500000000000001,
+          "phase": "approach"
+        },
+        "rms": 0.00017334462117608106,
+        "p95": 0.0002431093278531739,
+        "final": 0.00017790140407307104
+      },
+      "rotation_error_to_ik_rad": {
+        "peak": 0.008888337618433965,
+        "peak_at": {
+          "frame": 1599,
+          "time_s": 15.99,
+          "phase": "retreat"
+        },
+        "rms": 0.0033716055367036786,
+        "p95": 0.006175543413694998,
+        "final": 0.00039915812908993643,
+        "reference_limit": 0.003,
+        "frames_above": 1112
+      },
+      "tcp_peak_speed_m_s": 0.3836720386344111,
+      "max_arm_joint_error_to_ik_rad": 0.010250356314560782,
+      "opposing_fingers": {
+        "min_m": 0.0006397669203578001,
+        "at": {
+          "frame": 1118,
+          "time_s": 11.18,
+          "phase": "press"
+        },
+        "frames_at_or_below_zero": 0,
+        "frames_below_ik_gap": 0
+      },
+      "phase_tracking": {
+        "approach": {
+          "frames": 97,
+          "max_fk_tcp_error_m": 0.005192123143404359,
+          "max_pad_midpoint_error_m": 0.005192140713838437,
+          "max_rotation_error_to_ik_rad": 0.0032589126683134134
+        },
+        "grasp": {
+          "frames": 88,
+          "max_fk_tcp_error_m": 0.0013636719019719903,
+          "max_pad_midpoint_error_m": 0.0020698599704850355,
+          "max_rotation_error_to_ik_rad": 0.0024271568350070776
+        },
+        "lift": {
+          "frames": 151,
+          "max_fk_tcp_error_m": 0.0015877805562387267,
+          "max_pad_midpoint_error_m": 0.0019979014881877804,
+          "max_rotation_error_to_ik_rad": 0.005581349828647344
+        },
+        "align": {
+          "frames": 110,
+          "max_fk_tcp_error_m": 0.0008812254351350503,
+          "max_pad_midpoint_error_m": 0.000887774520573421,
+          "max_rotation_error_to_ik_rad": 0.0037951414933608584
+        },
+        "wrap": {
+          "frames": 580,
+          "max_fk_tcp_error_m": 0.001010799510125452,
+          "max_pad_midpoint_error_m": 0.0009857917798147713,
+          "max_rotation_error_to_ik_rad": 0.006156958783529391
+        },
+        "press": {
+          "frames": 93,
+          "max_fk_tcp_error_m": 0.0009551424203864807,
+          "max_pad_midpoint_error_m": 0.0009317820878871086,
+          "max_rotation_error_to_ik_rad": 0.0035751194438241284
+        },
+        "release": {
+          "frames": 97,
+          "max_fk_tcp_error_m": 0.0021591961539501837,
+          "max_pad_midpoint_error_m": 0.0021592279291062625,
+          "max_rotation_error_to_ik_rad": 0.005246094677707011
+        },
+        "reposition": {
+          "frames": 134,
+          "max_fk_tcp_error_m": 0.002568479902038419,
+          "max_pad_midpoint_error_m": 0.0025684541144399345,
+          "max_rotation_error_to_ik_rad": 0.006829220510813163
+        },
+        "reseal": {
+          "frames": 99,
+          "max_fk_tcp_error_m": 0.0007498213910688822,
+          "max_pad_midpoint_error_m": 0.0007499908209081487,
+          "max_rotation_error_to_ik_rad": 0.00133060482792076
+        },
+        "retreat": {
+          "frames": 212,
+          "max_fk_tcp_error_m": 0.002548356794936306,
+          "max_pad_midpoint_error_m": 0.002548301800826963,
+          "max_rotation_error_to_ik_rad": 0.008888337618433965
+        },
+        "settle": {
+          "frames": 90,
+          "max_fk_tcp_error_m": 0.001815942323537153,
+          "max_pad_midpoint_error_m": 0.0018158391611527575,
+          "max_rotation_error_to_ik_rad": 0.0055691705838140804
+        },
+        "approach_paws": {
+          "frames": 250,
+          "max_fk_tcp_error_m": 0.0027616212388588512,
+          "max_pad_midpoint_error_m": 0.0027617157377448245,
+          "max_rotation_error_to_ik_rad": 0.0061759162398872134
+        },
+        "insert": {
+          "frames": 160,
+          "max_fk_tcp_error_m": 0.0008538305533700006,
+          "max_pad_midpoint_error_m": 0.000892796349837616,
+          "max_rotation_error_to_ik_rad": 0.0026644821088439965
+        },
+        "grip_paws": {
+          "frames": 66,
+          "max_fk_tcp_error_m": 0.000457602434003939,
+          "max_pad_midpoint_error_m": 0.0006546590673907384,
+          "max_rotation_error_to_ik_rad": 0.001029946499885515
+        },
+        "pull": {
+          "frames": 207,
+          "max_fk_tcp_error_m": 0.0005672439735008091,
+          "max_pad_midpoint_error_m": 0.0006363257630367863,
+          "max_rotation_error_to_ik_rad": 0.0014685927295392997
+        },
+        "hold": {
+          "frames": 215,
+          "max_fk_tcp_error_m": 0.00015195697898735233,
+          "max_pad_midpoint_error_m": 0.0003411984224583688,
+          "max_rotation_error_to_ik_rad": 0.0004040905743026188
+        }
+      }
+    }
+  }
+}

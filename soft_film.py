@@ -43,11 +43,11 @@ LABELS = {
     "finish": "背部补压",
     "approach_paws": "移向袖口",
     "insert": "夹爪伸入袖口",
-    "grip_paws": "夹取熊掌",
-    "pull": "向外拉取熊掌",
-    "hold": "保持姿态",
-    "open": "松开夹爪",
-    "withdraw": "夹爪撤离",
+    "grip_paws": "合爪夹取熊掌",
+    "pull": "夹爪向外拉动",
+    "hold": "夹爪保持与调整",
+    "open": "张开夹爪",
+    "withdraw": "撤爪与观察",
     "thread": "穿袖",
     "regrasp": "换抓熊掌",
     "grip": "夹取熊掌",
@@ -77,6 +77,20 @@ def caption(raw):
     name, side = stage(raw)
     title = LABELS.get(name, name.replace("_", " "))
     return {"left": "左侧 · ", "right": "右侧 · ", None: ""}[side] + title
+
+
+def state_info(data, i):
+    """Describe a committed state, keeping jaw travel distinct from contact."""
+    return {
+        "state": int(i),
+        "time_s": float(data["time"][i]),
+        "phase": str(data["phase"][i]),
+        "caption_zh": caption(data["phase"][i]),
+        "active_bonds": int(data["bonds"][i]) if "bonds" in data else None,
+        "finger_joint_sum_mm": {
+            side: float(data[side + "_qpos"][i, 7:9].sum() * 1000) for side in SIDES
+        },
+    }
 
 
 def ease(x):
@@ -369,12 +383,10 @@ def render(args, out):
     data, cfg, digest = load_panda(args.run)
     t = data["time"]
     indices = [] if args.stills_only else sample_indices(t, args.fps).tolist()
+    cuts = np.r_[0, 1 + np.flatnonzero(data["phase"][1:] != data["phase"][:-1]), len(t)]
     if args.frames:
         stills = {int(np.arange(len(t))[i]) for i in args.frames}
     else:
-        cuts = np.r_[
-            0, 1 + np.flatnonzero(data["phase"][1:] != data["phase"][:-1]), len(t)
-        ]
         stills = {0, len(t) - 1} | {
             int((i + j - 1) // 2) for i, j in itertools.pairwise(cuts)
         }
@@ -393,6 +405,7 @@ def render(args, out):
                 "rigid_film.py",
                 "fem_ipc/render.py",
                 "fem_ipc/fingers.py",
+                "fem_ipc/pads.py",
                 "assets/bear.npz",
                 "assets/cotton.npz",
                 "assets/bear_fur.png",
@@ -405,6 +418,19 @@ def render(args, out):
         "scale": args.scale,
         "fps": args.fps,
         "state_indices": indices,
+        "phases": [
+            {"first": state_info(data, i), "last": state_info(data, j - 1)}
+            for i, j in itertools.pairwise(cuts)
+        ],
+        "phase_note_zh": "阶段名称表示控制器动作。release 对应松开衣片，open 对应拉掌后张开夹爪。实际抓持、指垫脱离和穿袖状态见本次几何与接触核验。",
+        "pad_half_extents_m": data["tool_half"][:4].tolist(),
+        "pad_order": [
+            "left/left_finger",
+            "left/right_finger",
+            "right/left_finger",
+            "right/right_finger",
+        ],
+        "pad_note_zh": "四块指垫按每步记录的完整仿射变换显示。finger_joint_sum_mm 是每台机械臂两个手指滑动关节的实测位置之和，不能据此判定指垫净间距或接触状态。",
         "stills": {},
         "videos": {},
         "method": "All views use the same committed meshes, recorded pad transforms and joint FK. Nearest recorded time samples include the final state. Cameras are smoothed independently of simulation.",
@@ -425,9 +451,7 @@ def render(args, out):
                 name = f"sequence-{i:05d}.png"
                 pic.save(out / name, compress_level=4)
                 meta["stills"][name] = {
-                    "state": i,
-                    "time_s": float(t[i]),
-                    "phase": str(data["phase"][i]),
+                    **state_info(data, i),
                     "paw_displacement_mm": shots.displacement[i].tolist(),
                 }
             if repeats[i]:

@@ -1,17 +1,22 @@
 """Close two Panda grippers on the cotton, then use only friction to dress the soft bear."""
 
-import argparse, time, json, os
+import argparse
+import json
+import os
+import time
 from pathlib import Path
+
 import numpy as np
-from flat_solve import World, cfg, scene_input, opt
-from flat_path import generate, opening
-from panda_ik import PandaIK
+
 from fem_ipc.rigid import create
+from flat_path import generate, opening
+from flat_solve import World, cfg, opt, scene_input
+from panda_ik import PandaIK
 
 
 def start(args):
     con = cfg()
-    t, ph, T, xyz = generate()
+    t, ph, T, _xyz = generate()
     run = args.output
     run.mkdir(parents=True)
     b, c, pose = scene_input()
@@ -39,6 +44,12 @@ def start(args):
             [gcmd[1118], right_open * 0.001, right_open * 0.001, 0.0012],
         )(ticks * 0.01)
         actual_cmd[ticks, 1] = values[:, None]
+    if args.release_profile:
+        from select_release import set_opening
+
+        profile = json.loads(args.release_profile.read_text())
+        set_opening(actual_cmd, profile)
+        (run / "release-profile.json").write_text(json.dumps(profile, indent=2))
     config = os.environ.get("POST", "")
     if config:
         pts = json.loads(config)
@@ -51,7 +62,7 @@ def start(args):
             open_mm=opt("SEAMOPEN", 23.0),
         )
         O = np.concatenate([openings(gap, len(t)), mg])
-        tail, extra = ik.solve_path(
+        tail, _extra = ik.solve_path(
             np.concatenate([T[-1:], mT]),
             q0=q[-1],
             opening=O[len(t) - 1 :],
@@ -69,7 +80,7 @@ def start(args):
     print("ik", rep["ok"], rep["min_gap_m"], rep["bad_frames"])
     if not rep["ok"]:
         raise RuntimeError("IK planning clearance or residual check failed")
-    rigid, robots, table = create(con)
+    rigid, robots, _table = create(con)
     kp = opt("KP", 3600)
     kv = opt("KV", 55)
     for j, r in enumerate(robots.values()):
@@ -88,8 +99,8 @@ def start(args):
     cmd = q + qd * np.array([0.09, 0.09, 0.09, 0.09, 0.10, 0.10, 0.10]) * opt("FF", 1.0)
     cmd[:3] = q[:3]
 
-    def run_segment(first):
-        for i in range(first, min(len(t), args.limit + 1)):
+    def run_segment(first, stop=50000):
+        for i in range(first, min(len(t), args.limit + 1, stop)):
             if i:
                 for j, r in enumerate(robots.values()):
                     r.control_dofs_position(np.r_[cmd[i, j], actual_cmd[i, j]])
@@ -213,11 +224,11 @@ def start(args):
     def export():
         (run / "report.json").write_text(
             json.dumps(
-                dict(
-                    config=con,
-                    pose=pose,
-                    ik_margin_rad=opt("MARGIN", 0.012),
-                    environment={
+                {
+                    "config": con,
+                    "pose": pose,
+                    "ik_margin_rad": opt("MARGIN", 0.012),
+                    "environment": {
                         k: os.environ[k]
                         for k in (
                             "MARGIN",
@@ -282,12 +293,12 @@ def start(args):
                         )
                         if k in os.environ
                     },
-                    material=w.shell_properties,
-                    velcro=w.velcro.metrics(w.cloth.x),
-                    finger_kp=kp,
-                    finger_kv=kv,
-                    commits=w.commits,
-                ),
+                    "material": w.shell_properties,
+                    "velcro": w.velcro.metrics(w.cloth.x),
+                    "finger_kp": kp,
+                    "finger_kv": kv,
+                    "commits": w.commits,
+                },
                 indent=2,
             )
         )
@@ -300,14 +311,21 @@ def start(args):
             **{k: np.array([r[k] for r in rec]) for k in rec[0]},
         )
 
-    run_segment(0)
+    if args.select_release and args.limit >= 1250:
+        from select_release import screen
+
+        run_segment(0, 1119)
+        screen(w, rec, actual_cmd, run, c, run_segment)
+        run_segment(len(rec))
+    else:
+        run_segment(0)
     prefix = (q, T, t, ph, cmd, actual_cmd)
 
     def append(plan):
         nonlocal q, T, t, ph, cmd, actual_cmd
         from paw_path import make
 
-        q0, T0, t0, h0, c0, a0 = prefix
+        q0, T0, _t0, h0, c0, a0 = prefix
         Q, X, H, A, checks = make(ik, q0[-1], a0[-1], plan)
         (run / "paw-plan.json").write_text(json.dumps(plan, indent=2))
         (run / "paw-ik.json").write_text(json.dumps(checks, indent=2))
@@ -325,6 +343,10 @@ def start(args):
             return
         run_segment(len(q0))
 
+    if args.checkpoint and len(rec) == len(q):
+        from select_release import Checkpoint
+
+        Checkpoint(w, rec).rewind()
     if args.paw_plan:
         append(json.loads(args.paw_plan.read_text()))
     export()
@@ -334,6 +356,22 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("output", type=Path)
     p.add_argument("--limit", type=int, default=20000)
+    release = p.add_mutually_exclusive_group()
+    release.add_argument(
+        "--select-release",
+        action="store_true",
+        help="Screen alternative jaw trajectories in simulation",
+    )
+    release.add_argument(
+        "--release-profile",
+        type=Path,
+        help="Use a fixed jaw profile from a previous screening",
+    )
+    p.add_argument(
+        "--checkpoint",
+        action="store_true",
+        help="Verify checkpoint recovery before the approach to the paws",
+    )
     p.add_argument("--snapshots", action="store_true")
     p.add_argument(
         "--paw-plan", type=Path, default=Path(__file__).with_name("paw-plan.json")
