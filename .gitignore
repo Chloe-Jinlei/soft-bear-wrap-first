@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.log
+*.so
+.venv/
+run*/
+
+.ruff_cache/

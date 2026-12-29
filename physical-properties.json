@@ -1,0 +1,91 @@
+{
+  "case": "soft-bear-wrap-first",
+  "source": "Chloe-Jinlei/bear-arms-reality-fem-ipc@21e70088e0e138434a963f187d5f9ebb88848c9e",
+  "asset_sha256": {
+    "bear": "ff025e7e5402c0a3666672a1f55734df6dc4ae6453122cace95a68ce635fe912",
+    "cotton": "84e674720e9620e6ff2db012197a3604fa3fb51d509a9ce29e03cbde548cc630"
+  },
+  "bear": {
+    "initial_pose": "original_hanging_arms",
+    "model": "StableNeoHookean",
+    "mass_kg": 0.49,
+    "rest_volume_m3": 0.016368474136390528,
+    "mass_density_kg_m3": 29.93559423542283,
+    "youngs_modulus_Pa": 18000.0,
+    "poisson_ratio": 0.25,
+    "nodes": 1832,
+    "tetrahedra": 7623,
+    "fixed_band_height_m": 0.018,
+    "fixed_nodes": 92,
+    "free_nodes": 1740,
+    "bounds_size_xyz_m": [
+      0.33154843781946425,
+      0.2358113702741891,
+      0.48081444572223947
+    ]
+  },
+  "cloth": {
+    "model": "StrainLimitingBaraffWitkinShell",
+    "bending": "DiscreteShellBending",
+    "nodes": 1160,
+    "triangles": 2112,
+    "area_m2": 0.1632753623188406,
+    "mass_kg": 0.029389565217391306,
+    "areal_density_kg_m2": 0.18,
+    "mass_density_kg_m3": 180.0,
+    "thickness_m": 0.001,
+    "ipc_half_thickness_m": 0.0005,
+    "warp_modulus_Pa": 1000000.0,
+    "weft_modulus_Pa": 1000000.0,
+    "shear_coefficient": 30.0,
+    "poisson_input": 0,
+    "bending_rigidity_Nm": 5e-05,
+    "discrete_shell_bending_input": 2.5e-05,
+    "sleeve_dimensions_m": {
+      "left": [
+        0.057999999999999996,
+        0.07521239380309838
+      ],
+      "right": [
+        0.057999999999999996,
+        0.07521239380309838
+      ]
+    }
+  },
+  "contact": {
+    "mu_bear_cloth": 0.45,
+    "mu_self": 0.45,
+    "mu_finger": 0.45,
+    "mu_table": 0.5,
+    "contact_distance_m": 0.001,
+    "cloth_grip": "friction",
+    "paw_grip": "friction",
+    "pad_inset_m": 0.0014,
+    "pad_stiffness_N_per_m": 5200
+  },
+  "velcro": {
+    "strip_width_m": 0.04,
+    "activation_distance_m": 0.005,
+    "normal_angle_tolerance_deg": 35.0,
+    "facing_tolerance_m": 0.001,
+    "dwell_time_s": 0.08,
+    "break_error_m": 0.015,
+    "iterations_per_substep": 12,
+    "max_correction_per_pass_m": 0.002,
+    "relaxation": 0.9,
+    "break_dwell_time_s": 0.08,
+    "surface_signs": {
+      "left": 1,
+      "right": 1
+    },
+    "bond_stiffness_N_per_m": 500.0,
+    "source_sites": 68
+  },
+  "gravity_m_per_s2": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "genesis_substep_s": 0.001,
+  "ipc_dt_s": 0.01
+}

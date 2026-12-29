@@ -1,0 +1,24 @@
+# Separate overrides for the FEM scene. Core geometry, mass, motion plans and
+# acceptance criteria come from config.toml and the existing task modules.
+[ipc]
+substeps = 1
+contact_distance = 0.001
+resistance = 602468146.5392779
+velocity_tol = 0.005
+bear_E = 18000.0
+bear_nu = 0.25
+full_thickness = 0.001
+warp_E = 1000000.0
+weft_E = 1000000.0
+shear_coefficient = 30.0
+mu_bear_cloth = 0.45
+mu_self = 0.45
+mu_finger = 0.45
+mu_table = 0.5
+pad_stiffness = 30000.0
+cloth_grip_stiffness = 4500.0
+paw_grip_stiffness = 1800.0
+bond_stiffness = 500.0
+feedback = true
+min_finger_opening = 0.004
+close_speed = 0.012
