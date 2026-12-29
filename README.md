@@ -6,6 +6,8 @@
 
 ## 软熊独立实验 · v1
 
+**[复算记录](results/repeat/README.md)**　两条已发布轨迹的核验报告和逐帧 CSV 经重新计算均逐字节一致。从桌面初态独立复算一次时，保持抓握为 51/53 项，松开衣片时检出右指外壳相交和一次指垫区间异常。撤爪复算为 52/53 项。下表仅对应发布视频中的两条轨迹。
+
 [下载全部源代码、原始轨迹与视频](https://github.com/Chloe-Jinlei/soft-bear-wrap-first/releases/tag/soft-wrap-v1) · [保持抓握核验](results/held/summary.json) · [张爪撤离核验](results/released/summary.json)
 
 双臂在 2.75 s 将衣片整体抬离桌面超过 10 mm，9.10 s 首次满足包裹判据，10.27 s 出现第一批魔术贴连接，17.51 s 转向熊掌，22.27 s 开始向外拉。包裹要求衣片下半部过半连续横排绕身体至少 0.9 圈，衣片两端均已到背后。

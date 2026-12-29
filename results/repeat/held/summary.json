@@ -1,0 +1,857 @@
+{
+  "status": "failed",
+  "quick": false,
+  "physical_status": "failed",
+  "checks": {
+    "reference_inputs_unchanged": true,
+    "sampling_100hz": true,
+    "original_soft_bear_properties": true,
+    "original_garment_and_contact": true,
+    "friction_grips_configured": true,
+    "bear_above_table": true,
+    "cloth_above_table": true,
+    "original_hanging_pose": true,
+    "fixed_base_18mm": true,
+    "soft_body_deformed": true,
+    "no_inverted_or_collapsed_tetrahedra": true,
+    "no_gripper_bindings": true,
+    "no_bear_position_drives": true,
+    "no_cloth_fixed_nodes": true,
+    "no_rim_position_drives": true,
+    "only_fastener_targets": true,
+    "initially_unthreaded": true,
+    "geometric_wrap": true,
+    "geometric_wrap_final": true,
+    "both_sleeves_out_during_replay": true,
+    "all_paws_crossed_outwards": true,
+    "wrap_before_first_bond": true,
+    "bond_masks_and_counts_match": true,
+    "bond_targets_and_stiffness_match": true,
+    "bonded_through_end": true,
+    "pads_follow_robot_fk": true,
+    "lagged_feedback_consistent": true,
+    "box_cloth_separated": false,
+    "box_bear_separated": true,
+    "loaded_frictional_lift": true,
+    "loaded_while_wrapping": true,
+    "sustained_grip_until_first_bond": true,
+    "initial_horizontal_and_undistorted": true,
+    "initial_above_table_footprint": true,
+    "initially_ungrasped": true,
+    "left_descends_from_above": true,
+    "left_closes_to_loaded_pinch": true,
+    "right_descends_from_above": true,
+    "right_closes_to_loaded_pinch": true,
+    "table_support_before_grasp": true,
+    "lifted_clear_in_both_grippers": true,
+    "stays_clear_after_lift": true,
+    "lift_before_wrap": true,
+    "left_grip_after_wrap": true,
+    "left_pull_after_wrap": true,
+    "left_complete_passage_after_wrap": true,
+    "left_loaded_paw_pull": true,
+    "right_grip_after_wrap": true,
+    "right_pull_after_wrap": true,
+    "right_complete_passage_after_wrap": true,
+    "right_loaded_paw_pull": true,
+    "robot_visual_shells_clear": false,
+    "surface_and_gap": true
+  },
+  "failed_checks": [
+    "box_cloth_separated",
+    "robot_visual_shells_clear"
+  ],
+  "strict_checks": {
+    "both_sleeves_out_final": true,
+    "final_pads_clear_with_observation": false,
+    "both_out_through_free_interval": false,
+    "final_68_bonds": false,
+    "final_68_pairs_in_tolerance": false,
+    "all_68_bonded_through_free_interval": false,
+    "all_68_pairs_in_tolerance_through_free_interval": false,
+    "left_opening_fan_consistent": true,
+    "right_opening_fan_consistent": true
+  },
+  "failed_strict_checks": [
+    "final_pads_clear_with_observation",
+    "both_out_through_free_interval",
+    "final_68_bonds",
+    "final_68_pairs_in_tolerance",
+    "all_68_bonded_through_free_interval",
+    "all_68_pairs_in_tolerance_through_free_interval"
+  ],
+  "omitted_checks": [],
+  "archive_sha256": "23a1aef1d86d8c1ca76f71f45fd602c1e9484f2ad25db804c49ed6ba4f972663",
+  "source_sha256": {
+    "config.toml": "2a84970f5b3b543bc9f6934fc6df75d857666a0c21aacc3c8825545bc9b3052c",
+    "configs/fem_ipc.toml": "ead15ab210c96e78a3ca32600814d49409c1ed6c3803025a7f655baec972e6aa",
+    "assets/bear.npz": "ff025e7e5402c0a3666672a1f55734df6dc4ae6453122cace95a68ce635fe912",
+    "assets/cotton.npz": "84e674720e9620e6ff2db012197a3604fa3fb51d509a9ce29e03cbde548cc630",
+    "fem_ipc/solver.py": "217035dffd3bab0dc730273b3d64e091c7be233a4bfa8f52b5305acb130d60d7",
+    "fem_ipc/velcro.py": "042fc4c57765abb7c801dbd73cb2656c87b3600db2fa55b6035cae441a9ee32e",
+    "velcro_contact.py": "7592665c523bf6327249555189fadbda9f537919dd4f7de216ca9e9b14101983",
+    "fem_ipc/components.py": "57ccab8448f9c28e595fd284a5764610ac81e6752e42dbf4285de1ce728dc9ab",
+    "fem_ipc/pads.py": "ea4920dc64e3f38d96c808f298513c05cf919568c6c76112a7550c38e532335a",
+    "fem_ipc/fingers.py": "d80ba3658583e8c24c37a2d1154d100e9a56fca2831a20dd83d3c8c8f407ec8f",
+    "assets/metadata.json": "3d3ab330ea9bb98c20f3593d94437d3113d7ada3ccdea2e1cd5f18e99eb9f41e"
+  },
+  "frames": 2649,
+  "start_s": 0.0,
+  "end_s": 26.48,
+  "phase_starts_s": [
+    [
+      "approach",
+      0.0
+    ],
+    [
+      "grasp",
+      0.97
+    ],
+    [
+      "lift",
+      1.85
+    ],
+    [
+      "align",
+      3.36
+    ],
+    [
+      "wrap",
+      4.46
+    ],
+    [
+      "press",
+      10.26
+    ],
+    [
+      "release",
+      11.19
+    ],
+    [
+      "reposition",
+      12.16
+    ],
+    [
+      "reseal",
+      13.5
+    ],
+    [
+      "retreat",
+      14.49
+    ],
+    [
+      "settle",
+      16.61
+    ],
+    [
+      "approach_paws",
+      17.51
+    ],
+    [
+      "insert",
+      20.01
+    ],
+    [
+      "grip_paws",
+      21.61
+    ],
+    [
+      "pull",
+      22.27
+    ],
+    [
+      "hold",
+      24.34
+    ]
+  ],
+  "bear": {
+    "reference": "Original hanging-arm asset in the configured world pose. J is the current signed tetrahedral volume divided by the signed original volume.",
+    "nodes": 1832,
+    "tetrahedra": 7623,
+    "fixed_band_mm": 18,
+    "expected_fixed_nodes": 92,
+    "free_nodes": 1740,
+    "fixed_ids": [
+      68,
+      69,
+      79,
+      107,
+      110,
+      111,
+      113,
+      150,
+      167,
+      176,
+      177,
+      207,
+      208,
+      209,
+      245,
+      255,
+      256,
+      268,
+      272,
+      279,
+      289,
+      301,
+      309,
+      315,
+      325,
+      331,
+      357,
+      362,
+      364,
+      380,
+      381,
+      383,
+      391,
+      395,
+      398,
+      416,
+      444,
+      452,
+      460,
+      463,
+      475,
+      476,
+      484,
+      491,
+      503,
+      518,
+      521,
+      537,
+      551,
+      552,
+      554,
+      562,
+      563,
+      564,
+      568,
+      574,
+      593,
+      601,
+      612,
+      615,
+      618,
+      627,
+      633,
+      635,
+      651,
+      678,
+      693,
+      702,
+      712,
+      713,
+      734,
+      738,
+      744,
+      756,
+      779,
+      789,
+      798,
+      826,
+      838,
+      843,
+      881,
+      882,
+      884,
+      923,
+      951,
+      952,
+      967,
+      973,
+      989,
+      990,
+      1459,
+      1669
+    ],
+    "initial_shape_error_mm": 1.1188630228279524e-13,
+    "fixed_node_max_drift_mm": 0.0,
+    "max_free_displacement_mm": 104.00618721950666,
+    "rest_volume_m3": 0.01636847413639053,
+    "min_J": 0.16626647250198695,
+    "min_J_time_s": 22.96,
+    "min_J_tet": 5036,
+    "max_J": 1.6201763794263346,
+    "volume_ratio_range": [
+      0.9955346905149542,
+      1.0
+    ],
+    "inverted_or_collapsed_frames": 0
+  },
+  "cloth": {
+    "nodes": 1160,
+    "faces": 2112,
+    "area_m2": 0.1632753623188406,
+    "mass_g": 29.389565217391304,
+    "edge_peak_strain": {
+      "warp": {
+        "max_strain": 0.024995525007557973,
+        "time_s": 1.93,
+        "frame": 193,
+        "nodes": [
+          120,
+          121
+        ],
+        "reference_target": 0.02,
+        "frames_above_target": 60
+      },
+      "weft": {
+        "max_strain": 0.014572870159407003,
+        "time_s": 21.490000000000002,
+        "frame": 2149,
+        "nodes": [
+          443,
+          510
+        ],
+        "reference_target": 0.02,
+        "frames_above_target": 0
+      },
+      "bias": {
+        "max_strain": 0.1791744954297747,
+        "time_s": 21.48,
+        "frame": 2148,
+        "nodes": [
+          413,
+          479
+        ],
+        "reference_target": 0.1,
+        "frames_above_target": 441
+      }
+    },
+    "scope": "Engineering strain of mesh edges relative to cotton.npz. Warp and weft follow material X and Y. Bias includes other directions. Targets are diagnostics."
+  },
+  "constraints": {
+    "source": "Logged counts of is_fixed and is_constrained in solver callbacks plus the number of gripper bindings. Stiffness, source masks and targets are independently reconstructed from the previous state.",
+    "count_ranges": {
+      "bear_fixed_count": [
+        92,
+        92
+      ],
+      "bear_aimed_count": [
+        0,
+        0
+      ],
+      "cloth_fixed_count": [
+        0,
+        0
+      ],
+      "cloth_aimed_count": [
+        0,
+        74
+      ],
+      "rim_aimed_count": [
+        0,
+        0
+      ],
+      "bindings_count": [
+        0,
+        0
+      ]
+    },
+    "rim_nodes": 40,
+    "max_targeted_nodes_outside_strips": 0
+  },
+  "pickup": {
+    "method": "Measured from the cloth midsurface, actual pad corners, logged finger joint widths and panda_audit force/contact tests. Horizontal and in-plane shape tolerances are 0.001 mm. Support means at least 90% of nodes lie within the table contact band before the first pad contact. Lift requires both sides loaded with all nodes outside the band and a rise of the lowest point by more than 10 mm.",
+    "checks": {
+      "initial_horizontal_and_undistorted": true,
+      "initial_above_table_footprint": true,
+      "initially_ungrasped": true,
+      "left_descends_from_above": true,
+      "left_closes_to_loaded_pinch": true,
+      "right_descends_from_above": true,
+      "right_closes_to_loaded_pinch": true,
+      "table_support_before_grasp": true,
+      "lifted_clear_in_both_grippers": true,
+      "stays_clear_after_lift": true
+    },
+    "passed": true,
+    "initial_min_height_mm": 1.4800000000000368,
+    "initial_max_height_mm": 1.4800000000000368,
+    "initial_height_span_mm": 0.0,
+    "initial_max_planar_fit_error_mm": 8.326672684688674e-13,
+    "initial_min_inset_from_table_boundary_mm": 219.99999999999997,
+    "table_contact_band_mm": 1.5,
+    "initial_supported_fraction": 1.0,
+    "first_table_support_s": 0.0,
+    "maximum_supported_fraction_through_first_contact": 1.0,
+    "hands": {
+      "left": {
+        "initial_lowest_pad_above_highest_cloth_mm": 112.02309901509103,
+        "initial_mean_pad_height_mm": 122.00326013738217,
+        "first_pad_contact_s": 0.88,
+        "first_opposed_load_s": 1.1500000000000001,
+        "descent_to_contact_mm": 110.58317716500666,
+        "minimum_pad_height_before_lift_mm": 2.4424773164888585,
+        "maximum_opening_before_lift_mm": 40.0,
+        "closing_travel_mm": 38.653374433517456,
+        "last_grasp_state": {
+          "time_s": 1.84,
+          "joint_opening_mm": 1.346625566482544,
+          "projected_pad_gap_mm": 1.4102582069453924,
+          "outward_loads_N": [
+            6.403292857963825,
+            3.2868915752418824
+          ],
+          "loaded": true
+        },
+        "first_clearance_state": {
+          "time_s": 2.68,
+          "joint_opening_mm": 1.198546051979065,
+          "projected_pad_gap_mm": 1.4066161109111217,
+          "outward_loads_N": [
+            4.162262716695629,
+            3.702999166599235
+          ],
+          "loaded": true
+        },
+        "raised_state": {
+          "time_s": 2.75,
+          "joint_opening_mm": 1.1966875791549683,
+          "projected_pad_gap_mm": 1.4010222547367108,
+          "outward_loads_N": [
+            4.129167901462618,
+            3.724534612710736
+          ],
+          "loaded": true
+        }
+      },
+      "right": {
+        "initial_lowest_pad_above_highest_cloth_mm": 112.0251227182945,
+        "initial_mean_pad_height_mm": 122.00540590740466,
+        "first_pad_contact_s": 0.88,
+        "first_opposed_load_s": 1.1500000000000001,
+        "descent_to_contact_mm": 110.58828722160047,
+        "minimum_pad_height_before_lift_mm": 2.468624805962378,
+        "maximum_opening_before_lift_mm": 40.0,
+        "closing_travel_mm": 38.66904532909393,
+        "last_grasp_state": {
+          "time_s": 1.84,
+          "joint_opening_mm": 1.330954670906067,
+          "projected_pad_gap_mm": 1.499270126458698,
+          "outward_loads_N": [
+            6.3572962449841866,
+            3.228352764404248
+          ],
+          "loaded": true
+        },
+        "first_clearance_state": {
+          "time_s": 2.68,
+          "joint_opening_mm": 1.2221466302871704,
+          "projected_pad_gap_mm": 1.3964803119841611,
+          "outward_loads_N": [
+            4.256513185656738,
+            3.785159248635325
+          ],
+          "loaded": true
+        },
+        "raised_state": {
+          "time_s": 2.75,
+          "joint_opening_mm": 1.224506139755249,
+          "projected_pad_gap_mm": 1.3842015697404646,
+          "outward_loads_N": [
+            4.2381574393660975,
+            3.8187360589799244
+          ],
+          "loaded": true
+        }
+      }
+    },
+    "first_simultaneous_opposed_load_s": 1.1500000000000001,
+    "first_lift_command_s": 1.85,
+    "first_bimanual_clearance_s": 2.68,
+    "first_bimanual_lift_over_10mm_s": 2.75,
+    "sustained_off_table_from_s": 2.68,
+    "max_lowest_cloth_height_while_both_gripping_mm": 139.13410782369397,
+    "min_cloth_height_after_sustained_liftoff_mm": 1.6713311057587887
+  },
+  "minimum_cloth_clearance_mm": 1.143032243638431,
+  "wrap": {
+    "method": "Net angular span around the vertical bear axis along each uninterrupted physical row from Y=0 to the hem. Count rows with at least 0.9 turns and both free edges behind the axis. The wrap test requires a majority of these rows. No seam segment is added.",
+    "material_y_mm": [
+      0.0,
+      12.499999999999996,
+      24.999999999999993,
+      37.50000000000001,
+      50.000000000000014,
+      62.5,
+      75.00000000000001,
+      87.5,
+      100.0
+    ],
+    "rows": 9,
+    "final_turns": [
+      0.9955241330709698,
+      0.9959640058713292,
+      0.9962084179328636,
+      0.996443454039336,
+      0.9975322736186132,
+      0.9988450874818268,
+      0.9974919583177008,
+      0.9949249019411641,
+      0.9919019995828512
+    ],
+    "final_rows_wrapped": 9,
+    "first_majority_s": 9.1,
+    "sustained_majority_s": 9.370000000000001
+  },
+  "first_both_out_s": 24.69,
+  "both_sustained_from_s": 24.69,
+  "both_out_intervals_s": [
+    [
+      24.69,
+      26.48
+    ]
+  ],
+  "sleeves": {
+    "left": {
+      "sign_x": -1,
+      "boundary_edges": 20,
+      "paw_samples": 24,
+      "initial_outward_reach_mm": 61.0,
+      "initial_paw_mean_m": [
+        -0.15279987238459403,
+        0.07538000407064445,
+        0.9594971166296551
+      ],
+      "final": {
+        "time_s": 26.48,
+        "root_mm": -41.077540123241405,
+        "tip_mm": 45.469625676891596,
+        "paw_mean_mm": 49.145538593376585,
+        "paw_min_mm": 23.556391862424345,
+        "paw_points_outside": 24,
+        "max_rim_plane_error_mm": 5.343641922097215,
+        "plane_margin_mm": 16.452185684033253,
+        "spatial_rim_margin_mm": 16.979345397977333,
+        "spatial_hit_count": 1,
+        "fan_consistent": true,
+        "fan_hit_xyz_mm": [
+          -135.75293074504472,
+          78.24401562931214,
+          1024.670157634075
+        ],
+        "plane_core": true,
+        "spatial_core": true,
+        "fully_out": true
+      },
+      "first_sustained_fully_out_s": 23.31,
+      "sustained_minima": {
+        "paw_min_mm": 3.374120578058862,
+        "paw_mean_mm": 31.502623583904036,
+        "plane_margin_mm": 14.7205481085591,
+        "spatial_rim_margin_mm": 15.147222540790843
+      },
+      "paw_points_last_crossing_outward": 24,
+      "sweep_passed": true
+    },
+    "right": {
+      "sign_x": 1,
+      "boundary_edges": 20,
+      "paw_samples": 31,
+      "initial_outward_reach_mm": 61.0,
+      "initial_paw_mean_m": [
+        0.15295032016233304,
+        0.07749894032229664,
+        0.9580390480957119
+      ],
+      "final": {
+        "time_s": 26.48,
+        "root_mm": -55.869842797449394,
+        "tip_mm": 36.73625401982074,
+        "paw_mean_mm": 41.98541420537028,
+        "paw_min_mm": 16.97309164502976,
+        "paw_points_outside": 31,
+        "max_rim_plane_error_mm": 9.477353344838475,
+        "plane_margin_mm": 13.498681651456938,
+        "spatial_rim_margin_mm": 12.234220279105093,
+        "spatial_hit_count": 1,
+        "fan_consistent": true,
+        "fan_hit_xyz_mm": [
+          157.94904189588922,
+          84.25795347819084,
+          1023.0932946342983
+        ],
+        "plane_core": true,
+        "spatial_core": true,
+        "fully_out": true
+      },
+      "first_sustained_fully_out_s": 24.69,
+      "sustained_minima": {
+        "paw_min_mm": 3.05237987609031,
+        "paw_mean_mm": 31.333936829499912,
+        "plane_margin_mm": 10.43077444786481,
+        "spatial_rim_margin_mm": 10.814678133450398
+      },
+      "paw_points_last_crossing_outward": 31,
+      "sweep_passed": true
+    }
+  },
+  "inconsistent_rim_fan_frames": {
+    "left": 0,
+    "right": 0
+  },
+  "paw_grasps": {
+    "method": "Both opposite pads must be within the bear IPC distance of the surface with positive gap and outward load >=0.08 N each. For a paw pinch, each nearest triangle must touch a tagged paw node on the matching side. A loaded pull needs a continuous 100 ms span of this pinch with positive outward paw-centroid X travel during the pull command. The measured link reaction includes pad compliance and inertia.",
+    "bear_gate_mm": 1.0,
+    "sides": {
+      "left": {
+        "paw_samples": 24,
+        "paw_patch_faces": 57,
+        "first_pad_paw_contact_s": [
+          21.98,
+          21.25
+        ],
+        "first_loaded_paw_pinch_s": 21.98,
+        "first_pull_command_s": 22.27,
+        "first_fully_out_s": 23.31,
+        "last_outward_crossings_after_grip": 4,
+        "total_last_outward_crossings": 24,
+        "loaded_bear_pinch_intervals_s": [
+          [
+            21.830000000000002,
+            26.48
+          ]
+        ],
+        "loaded_paw_pinch_intervals_s": [
+          [
+            21.98,
+            22.0
+          ],
+          [
+            22.43,
+            26.48
+          ]
+        ],
+        "loaded_paw_pull_states": 191,
+        "pull_states": 207,
+        "loaded_pull_segments": [
+          {
+            "start_s": 22.43,
+            "end_s": 24.330000000000002,
+            "states": 191,
+            "duration_s": 1.9000000000000021,
+            "peak_outward_x_mm": 41.99758193545039,
+            "peak_displacement_mm": 64.84458814850632,
+            "min_jaw_force_N": 0.44287013255852214
+          }
+        ],
+        "final_paw_loaded": true,
+        "final_sleeve_out": true
+      },
+      "right": {
+        "paw_samples": 31,
+        "paw_patch_faces": 70,
+        "first_pad_paw_contact_s": [
+          21.98,
+          21.06
+        ],
+        "first_loaded_paw_pinch_s": 21.98,
+        "first_pull_command_s": 22.27,
+        "first_fully_out_s": 24.69,
+        "last_outward_crossings_after_grip": 20,
+        "total_last_outward_crossings": 31,
+        "loaded_bear_pinch_intervals_s": [
+          [
+            21.73,
+            26.48
+          ]
+        ],
+        "loaded_paw_pinch_intervals_s": [
+          [
+            21.98,
+            26.48
+          ]
+        ],
+        "loaded_paw_pull_states": 207,
+        "pull_states": 207,
+        "loaded_pull_segments": [
+          {
+            "start_s": 22.27,
+            "end_s": 24.330000000000002,
+            "states": 207,
+            "duration_s": 2.0600000000000023,
+            "peak_outward_x_mm": 52.430140860213356,
+            "peak_displacement_mm": 81.90216107731464,
+            "min_jaw_force_N": 1.6439766964845652
+          }
+        ],
+        "final_paw_loaded": true,
+        "final_sleeve_out": true
+      }
+    }
+  },
+  "release": {
+    "definition": "All four pads remain outside the IPC ranges of both the bear and garment for the final contiguous interval. A single clear endpoint has no measurable free interval.",
+    "free_start_s": null,
+    "free_duration_s": 0.0,
+    "free_states": 0,
+    "final_pads_clear": false,
+    "final_pad_to_bear_distances_mm": [
+      0.6378982672220591,
+      0.739138271536683,
+      0.674469832670712,
+      0.6591061654949572
+    ],
+    "final_pad_to_cloth_distances_mm": [
+      53.52023883969053,
+      51.46152372031368,
+      41.02288105006702,
+      35.69393256757939
+    ],
+    "both_out_through_free_interval": false,
+    "minimum_bonds_in_free_interval": null
+  },
+  "velcro": {
+    "method": "Re-run the upstream contact, dwell and break model from empty history using each prior committed state. Alignment pairs identical material rows. Contact sites are discrete, with no calibrated bonded area or peel force.",
+    "initial_logged": 0,
+    "final_logged": 33,
+    "peak_logged": 33,
+    "first_bonded_state_s": 10.27,
+    "sustained_bonded_s": 10.27,
+    "first_recomputed_activation_s": 10.26,
+    "recomputed_count_mismatch_frames": [],
+    "recomputed_source_mask_mismatch_frames": [],
+    "recomputed_target_max_error_m": 0.0,
+    "recomputed_stiffness_max_error_N_per_m": 0.0,
+    "final_bonded_source_nodes": 33,
+    "possible_source_nodes": 68,
+    "final_bonded_material_rows": 14,
+    "final_rows_dz_mm": [
+      8.344971509795641,
+      7.823855776603978,
+      7.922891660552523,
+      7.326845807158065,
+      7.5066800825554765,
+      7.168843849117366,
+      7.135786323524599,
+      6.7839758793347755,
+      6.942914651005822,
+      7.32925528840542,
+      7.743767760269293,
+      8.04832819048056,
+      8.364398407932526,
+      8.54564478896134,
+      8.779199591302017,
+      9.000021681692033,
+      9.215687519715402
+    ],
+    "final_mean_abs_row_dz_mm": 7.881356986376873,
+    "final_mean_row_gap_3d_mm": 15.582298051042649
+  },
+  "registration_final": {
+    "frame": 2648,
+    "time_s": 26.48,
+    "phase": "hold",
+    "active_bonds": 33,
+    "active_rows": 14,
+    "fully_bonded_rows": 0,
+    "pair_geometry_count": 0,
+    "mean_abs_row_dz_mm": 7.881356986376871,
+    "max_abs_row_dz_mm": 9.21568751971541,
+    "max_abs_node_dz_mm": 10.971045935641577,
+    "mean_tangential_mm": 13.482380593344436,
+    "max_tangential_mm": 36.32640387714848,
+    "mean_abs_normal_mm": 9.358674358608813,
+    "max_abs_normal_mm": 31.674178929302837,
+    "mean_3d_distance_mm": 17.027852715644507,
+    "max_3d_distance_mm": 48.19607068518345,
+    "max_pair_angle_deg": 94.39723517340104
+  },
+  "registration_free": null,
+  "geometry": {
+    "method": "CGAL via libigl at all saved states, reusing the first bear self-test if the pose is exactly fixed. Distances and sweeps via validation/surface_gap.cpp using the cloth midsurface and the tetrahedral boundary. The interpolation test covers straight vertex paths between successive states only. Tolerance is 1e-10 m. Self-intersection checks cover discrete samples only.",
+    "scope": "Interval status 0 means separated, 1 unresolved, 2 within tolerance or intersecting, -1 no following interval.",
+    "bear_faces": 2200,
+    "cloth_faces": 2112,
+    "intersection_frames": {
+      "bear_cloth": [],
+      "cloth_self": [],
+      "bear_self": []
+    },
+    "minimum_gap_mm": 1.2665152387069616,
+    "minimum_frame": 2302,
+    "minimum_time_s": 23.02,
+    "minimum_cloth_face": 534,
+    "minimum_bear_face": 201,
+    "intervals_clear": 2648,
+    "unresolved_intervals": [],
+    "contact_intervals": [],
+    "passed": true
+  },
+  "joints": {
+    "left": {
+      "maximum_joint_range_violation_rad": 0.0,
+      "maximum_finger_range_violation_mm": 0.0,
+      "joint_span_rad": [
+        1.1135698556900024,
+        2.1828112602233887,
+        2.0535759925842285,
+        0.9387571811676025,
+        3.0747272968292236,
+        1.9869023561477661,
+        2.7422780990600586
+      ],
+      "max_joint_speed_rad_s": 1.4279365539553621,
+      "jaw_opening_range_mm": [
+        0.8164493441581726,
+        51.91770935058594
+      ]
+    },
+    "right": {
+      "maximum_joint_range_violation_rad": 0.0,
+      "maximum_finger_range_violation_mm": 0.0,
+      "joint_span_rad": [
+        1.1880213022232056,
+        2.2024412155151367,
+        2.112920045852661,
+        0.9593896865844727,
+        3.005898952484131,
+        1.983280062675476,
+        2.7315196990966797
+      ],
+      "max_joint_speed_rad_s": 1.4386773109438897,
+      "jaw_opening_range_mm": [
+        0.639541745185852,
+        47.00486373901367
+      ]
+    }
+  },
+  "robot_intersection_frames": 3,
+  "pad_geometry": {
+    "cloth": {
+      "minimum_mm_by_box": [
+        1.130366097360832,
+        1.148742724022106,
+        1.1310949495353124,
+        1.1321383957566606
+      ],
+      "intersection_frames_and_boxes": [],
+      "interval_contacts_and_boxes": [
+        [
+          1133,
+          1
+        ]
+      ],
+      "unresolved_intervals_and_boxes": []
+    },
+    "bear": {
+      "minimum_mm_by_box": [
+        0.5947235820337132,
+        0.6327993469160087,
+        0.6124131449303206,
+        0.5997180014154857
+      ],
+      "intersection_frames_and_boxes": [],
+      "interval_contacts_and_boxes": [],
+      "unresolved_intervals_and_boxes": []
+    }
+  },
+  "both_loaded_intervals_s": [
+    [
+      1.1500000000000001,
+      11.290000000000001
+    ]
+  ]
+}
